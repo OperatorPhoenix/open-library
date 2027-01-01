@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Pillar &amp; Arena Field Cards (6 + 18) — The Project</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --card: #ffffff; --ink: #1b1e23; --soft: #4e5762; --rule: #d7d1c3;
+    --teal: #1b4d5c; --amber: #8c3f19; --slate: #354764; --plum: #593b6b; --olive: #3e5b3c;
+    --serif: Georgia, "Palatino Linotype", serif;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 13.4px; line-height: 1.45; }
+  body { margin: 0; padding: 16px 14px 48px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .bar {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px;
+    margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .bar a { color: var(--teal); text-decoration: none; font-weight: 600; }
+  .bar button { font-family: var(--sans); font-size: 12px; padding: 5px 12px; background: var(--teal); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  .deck-head { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--teal); border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+  .deck-head h1 { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; }
+  .deck-head p { margin: 0; color: var(--soft); font-size: 13.8px; }
+  .section-title { font-family: var(--serif); font-size: 18px; color: var(--teal); margin: 22px 0 10px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--teal);
+    border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .card.amber { border-top-color: var(--amber); }
+  .card.slate { border-top-color: var(--slate); }
+  .card.plum { border-top-color: var(--plum); }
+  .card.olive { border-top-color: var(--olive); }
+  .card-meta { display: flex; justify-content: space-between; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); font-weight: 700; margin-bottom: 6px; }
+  .card h3 { font-family: var(--serif); font-size: 15.5px; margin: 0 0 6px; color: var(--ink); }
+  .card p { margin: 0 0 8px; color: var(--ink); font-size: 12.6px; }
+  .card ul { margin: 0 0 8px 16px; padding: 0; font-size: 12px; }
+  .card li { margin-bottom: 3px; }
+  .fqn { display: inline-block; font-family: var(--mono); font-size: 10px; color: #22354a; background: #eaeef3; padding: 2px 4px; border-radius: 3px; word-break: break-all; margin: 2px 0; }
+  code { font-family: var(--mono); font-size: 11px; background: #eef1f4; padding: 1px 3px; border-radius: 2px; }
+  .card-foot { border-top: 1px solid var(--rule); margin-top: 8px; padding-top: 7px; font-size: 11.4px; color: var(--soft); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 12px; margin-top: 10px; }
+  th, td { border: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f2efe8; font-weight: 700; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .note-box { margin-top: 18px; background: #fbf8f1; border: 1px solid #dfd3ba; border-left: 3px solid var(--teal); padding: 11px 14px; font-size: 12.3px; }
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    html { background: #fff; font-size: 9.5pt; }
+    body { padding: 0; }
+    .bar { display: none; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar" aria-label="Field Cards Navigation">
+    <div>
+      <strong>Complete Pillar &amp; Arena Field Cards (6 + 18)</strong> ·
+      <a href="executive_survey_8page.html">8-Page Survey</a> ·
+      <a href="technical_reference_a5_full_32p.html">32-Page A5 Reference</a> ·
+      <a href="mathematical_notation_and_equation_reference.html">Notation</a> ·
+      <a href="limitations_counterexamples_and_open_research.html">Limitations</a> ·
+      <a href="../explorer/index.html">Theorem &amp; Evidence Explorer</a>
+    </div>
+    <button type="button" onclick="window.print()">Print Cards / PDF</button>
+  </nav>
+
+  <header class="deck-head">
+    <h1>Field Cards: Six Peer Pillars (I–VI) &amp; All Eighteen Arenas</h1>
+    <p>
+      Quick-reference guide to the concrete scientific and engineering problems solved across all 19 repositories—from
+      self-organizing hypergraph physics and idealized passive circuit models to weight-native neural forensics (<code>residual → 0</code>),
+      zero-text governance diagnostics, developmental physics, relational agency, and emergent matter—each anchored to
+      compiled Lean 4 primary declarations and explicit failure boundaries.
+    </p>
+  </header>
+
+  <h2 class="section-title">Part 1 — All Six Peer Pillar Field Cards (I–VI)</h2>
+  <div class="grid">
+    <article class="card">
+  <div>
+    <div class="card-meta"><span>Pillar I · Core Release</span><span>Dynamics & Phase Laws</span></div>
+    <h3>ARCHĒ — Saturating Hypergraph Dynamics</h3>
+    <p>Core mathematical law of bounded multilinear hypergraphs with divisive normalization, leaky relaxation r_i ∈ (0,1], and deadzone τ ≥ 0.</p>
+    <ul><li>Instantaneous target confinement |F_i(z)| &lt; 1 (plus r_i ∈ (0,1], |z(0)| ≤ 1 for multi-tick trajectories); exact τ=0 (6/11) vs τ&gt;0 (c*(m_s,τ)) rim.</li><li>Ternary quorum latency T = 2L − 1, uniform arity-2 Minsky compiler, 4-level quotient hierarchy, sync vs. async BFT.</li></ul>
+    <div><span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts01a_positive_tau_multirate_saddle_node_phase_diagram</span></div>
+  </div>
+  <div class="card-foot"><strong>Repo:</strong> <code>arche-dynamics</code> · <strong>Boundary:</strong> Multi-epoch rotating-active async BFT &amp; lifts outside M^(d_max−k)m ≤ 8 remain open.</div>
+</article>
+<article class="card amber">
+  <div>
+    <div class="card-meta"><span>Pillar II · Core + Domain</span><span>Hardware, Bio, Algos & Governance</span></div>
+    <h3>THEIA — Constructive Systems, Biophysics, Algorithms & Governance</h3>
+    <p>Constructive realizations, non-invasive readout, tomography, idealized passive circuit/QEC models, clockless silicon, biophysics, classical algorithms, Behavioral Veil, and constitutional swarms.</p>
+    <ul><li>Distributes on PyPI as <code>theia-dynamics</code> (<code>import theia_dynamics as theia</code>) alongside <code>theia-silicon</code>, <code>theia-communities</code>, <code>theia-swarms</code>, <code>theia-biophysics</code>, and <code>theia-algorithms</code>.</li><li>All 0.0 W standby claims strictly scoped to idealized zero-off-conductance (G_off=0) circuit equations; no bench power claimed.</li></ul>
+    <div><span class="fqn">Theia.Steering.Part09.r36_passive_kirchhoff_divider_exact_ol1Target_equivalence</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos (6):</strong> <code>theia-dynamics</code> + 5 domain packages · <strong>Boundary:</strong> Active switching dissipates Joule heat (r45, r65); N=11 biophysics conformers strictly point extent.</div>
+</article>
+<article class="card slate">
+  <div>
+    <div class="card-meta"><span>Pillar III · Core Release</span><span>White-Box, Numerics & Algebra</span></div>
+    <h3>ATLAS — White-Box Forensics, Numerics, Optimization & Math</h3>
+    <p>Peer mathematical and software-verification pillar unifying exact from-weights neural analysis (residual → 0), IEEE-754 Galois domains, Hodge/clearing networks, Doob RL, and algebraic obstructions.</p>
+    <ul><li>Zero-hook, zero-surrogate LLM attention &amp; SwiGLU cubic reads, 4-channel diff decomposition, scaling-safe 2^-600 E₈ inference.</li><li>3-level Doob RL, 8/225 &amp; 1/18 Condorcet DPO floors, binary32 DBMs, Onsager Hodge, Shapley &amp; arithmetic carry geometry.</li></ul>
+    <div><span class="fqn">AtlasWhitebox.Editing.PostTrainingSwiGLUDiffDecomposition.swiglu_nonlinear_four_channel_diff</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos (7):</strong> <code>verification-kernel</code>, <code>formal-mathematics</code>, <code>exact-numerics</code>, <code>economic-networks</code>, <code>algebraic-inference</code>, <code>sequence-optim</code>, <code>atlas-whitebox</code>.</div>
+</article>
+<article class="card plum">
+  <div>
+    <div class="card-meta"><span>Pillar IV · MITNC-1.1 (LicenseRef-MITNC-1.1)</span><span>Developmental Embodied Physics</span></div>
+    <h3>PHYSIS — Continuous & Discrete Developmental Physics</h3>
+    <p>Atomic D1–D6 Lipschitz/gain/box contracts, 3-prop Weber confinement, PL1–PL7 audit, nonnegative-ray τ=0 continuous–discrete operator equality, and 5 conditional obstructions.</p>
+    <ul><li>Distributes on PyPI as <code>physis-dynamics</code> (<code>import physis_dynamics as physis</code>; peer namespaces <code>Physis.Developmental</code>, <code>Physis.Discrete</code>, <code>Physis.Bridge</code>) alongside <code>physis-worlds</code> and <code>physis-lab</code>.</li><li>5-tier epistemic firewall &amp; zero proprietary assets; 5 bridge obstructions are conditional on stated constraints—general nonlinear topological conjugacy / nonconjugacy remains open.</li></ul>
+    <div><span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_exact_positive_cone_leaky_weber_conjugacy</span></div>
+  </div>
+  <div class="card-foot"><strong>Packages (3 · v0.1.4):</strong> <code>physis-dynamics</code>, <code>physis-worlds</code>, <code>physis-lab</code> · <strong>License:</strong> <code>MITNC-1.1 (LicenseRef-MITNC-1.1)</code>.</div>
+</article>
+<article class="card olive">
+  <div>
+    <div class="card-meta"><span>Pillar V · MITNC-1.1 (LicenseRef-MITNC-1.1) / MITNC-1.1</span><span>Relational Agency & Epistemics</span></div>
+    <h3>RELIC — Relational Calculus & Coupled Agency</h3>
+    <p>Five-book structural framework and formal Lean/Python certifiers for coupled finite-budget agents, federation sheaf frustration, and Having-vs-Reading geometry.</p>
+    <ul><li>Exact hobs0 cutset amplification, 3-axis Having-vs-Reading non-collapsibility, Care-vs-Control strain separation, and portable synthetic demos.</li><li>Strict 3-layer epistemic firewall cleanly tagging [Mathematical Theorem], [Operational Model], and [Philosophical or Normative Interpretation].</li></ul>
+    <div><span class="fqn">Relic.HavingVsReadingModern.three_axis_noncollapsible_to_binary</span></div>
+  </div>
+  <div class="card-foot"><strong>PyPI / Repo:</strong> <code>relic-lenses</code> (<code>relic</code>) · <strong>Boundary:</strong> Operational invariants never deductively settle consciousness metaphysics or moral standing.</div>
+</article>
+<article class="card plum">
+  <div>
+    <div class="card-meta"><span>Pillar VI · Working ID · MITNC-1.1 (LicenseRef-MITNC-1.1)</span><span>Emergent Matter & Obstructions</span></div>
+    <h3>GENESIS (Pillar VI) — Emergent Matter & Local Observers</h3>
+    <p>Investigates when persistent objects, motion, interaction, conservation, and effective physical laws emerge from a common local microscopic dynamics—and where formal obstructions intervene.</p>
+    <ul><li>Covers localized packets &amp; selectable drift, 2D plane/moving-square frames, multi-body encounters, guided rails/streams, and 6-step local observers.</li><li>Strict Axis-10 common-world rule: mechanisms from separate world recipes are never combined without an explicit joint witness.</li></ul>
+    <div><span class="fqn">genesis / genesis-dynamics (Pillar VI)</span></div>
+  </div>
+  <div class="card-foot"><strong>Repo:</strong> <code>geodesic</code> · <strong>Boundary:</strong> Exterior steering unresolved; formal obstructions block exact local conserved totals.</div>
+</article>
+
+  </div>
+
+  <h2 class="section-title">Part 2 — All Eighteen Scientific &amp; Application Arena Field Cards (#01–#18)</h2>
+  <div class="grid">
+    <article class="card" id="arena-01">
+  <div>
+    <div class="card-meta"><span>Arena #01</span><span>Pillars I · II</span></div>
+    <h3>Emergent Hypergraph Dynamics & Phase Museum</h3>
+    <p>Local divisive hypergraphs producing wire-vs-latch differentiation, τ=0 vs τ&gt;0 saddle-node shifts, r=1 vs fractional deadzone tails, excitable rings, and TDMA.</p>
+    <div><span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts04a_tdma_symmetry_obstruction_vs_broken_symmetry_convergence</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>arche-dynamics</code>, <code>theia-dynamics</code> · <strong>Boundary:</strong> Instantaneous target bound needs r_i ∈ (0,1] &amp; |z(0)| ≤ 1 for trajectories; linear eigenvalue |λ|&gt;1 crossing ≠ global nonlinear Hopf.</div>
+</article>
+<article class="card amber" id="arena-02">
+  <div>
+    <div class="card-meta"><span>Arena #02</span><span>Pillar II</span></div>
+    <h3>Clockless QDI Silicon & Verified Compilers</h3>
+    <p>Delay-skew-tolerant dual-rail Shannon muxes, read-disturb-free repeaters, ROBDD forward bisimulation compilation, CEGAR counterexample refusal, and DONE∧¬BUSY handovers.</p>
+    <div><span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_05_forward_bisimulation_quotient_preserves_observable_trace</span><br><span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_06_cegar_leaking_witness_forbids_sound_quotient_merge</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-silicon</code> · <strong>Boundary:</strong> Uniform-family universality scales with counter/tape size; fixed-N instances are finite-capacity machines.</div>
+</article>
+<article class="card amber" id="arena-03">
+  <div>
+    <div class="card-meta"><span>Arena #03</span><span>Pillar II</span></div>
+    <h3>Analog Kirchhoff Crossbars, Photonics & Cryo-QEC</h3>
+    <p>Exact resistive Kirchhoff divider isomorphism, ±50% Pelgrom shunt-trim self-calibration, and quiescent distance-3/5 syndrome decoding on positive-cone hypergraphs.</p>
+    <div><span class="fqn">Theia.Steering.Part09.r36_passive_kirchhoff_divider_exact_ol1Target_equivalence</span><br><span class="fqn">Theia.Steering.Part21.r82_clean_syndrome_zero_cluster_growth_and_zero_cryo_watts_on_hypergraph</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-dynamics</code>, <code>theia-algorithms</code> · <strong>Boundary:</strong> 0.0 W applies strictly to idealized G_off=0 mathematical circuits; active switching dissipates heat (r45, r65); no silicon bench test claimed.</div>
+</article>
+<article class="card amber" id="arena-04">
+  <div>
+    <div class="card-meta"><span>Arena #04</span><span>Pillar II</span></div>
+    <h3>ECC, Zero-Error Capacity & Sparse Compressed Sensing</h3>
+    <p>Multi-bit TMR fault isolation, Hamming [7,4,3] syndrome intersection, pentagon C_5 zero-error confusability converse, LDPC conditional flipping, and AG(2,3) 2-sparse sensing.</p>
+    <div><span class="fqn">Theia.Steering.Part11.r44_clean_codeword_zero_flip_disturbance_on_hypergraph</span><br><span class="fqn">Theia.Steering.Part16.r67_coherent_collinearity_one_sparse_nonnegative_ambiguity_wall</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-dynamics</code>, <code>theia-algorithms</code> · <strong>Boundary:</strong> Hamming d_min=3 heals 1-bit faults (2-bit aliasing converse); coherent collinearity blocks unique 1-sparse recovery.</div>
+</article>
+<article class="card olive" id="arena-05">
+  <div>
+    <div class="card-meta"><span>Arena #05</span><span>Pillars I · II</span></div>
+    <h3>Biophysics, Mass-Action CRN & Pre-Genetic Models</h3>
+    <p>Exact linear mass-action CRN QSS compilation, ecological/homeostatic switches, and mathematically reconciled monomial vs. hard-clipped vs. divisive ARCHĒ replication models.</p>
+    <div><span class="fqn">Theia.Steering.Part05.r23_positive_cone_ol1_exact_mass_action_qss_equivalence</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-biophysics</code>, <code>theia-dynamics</code> · <strong>Boundary:</strong> Deterministic QSS (not low-copy Gillespie kinetics); ℤ/11ℤ conformer coverage (154/165 vs 165/165) strictly at point extent N=11.</div>
+</article>
+<article class="card amber" id="arena-06">
+  <div>
+    <div class="card-meta"><span>Arena #06</span><span>Pillar II</span></div>
+    <h3>Classical Algorithms, Causal Clamping & Control</h3>
+    <p>Positive-cone realizations of max-flow, shortest path, Horn-SAT, Viterbi, Gale–Shapley stable matching, and Pearl do(X) clamping paired with independent exact Python oracles.</p>
+    <div><span class="fqn">Theia.Steering.Part13.r55_dominating_inhibition_fixed_point_iff_complete_gale_shapley_stable_matching</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-algorithms</code>, <code>theia-dynamics</code> · <strong>Boundary:</strong> Definite Horn-SAT compiles cleanly (not NP-complete 3-SAT); Pearl do(X) clamping explicitly refuses cyclic graphs.</div>
+</article>
+<article class="card olive" id="arena-07">
+  <div>
+    <div class="card-meta"><span>Arena #07</span><span>Pillars II · V</span></div>
+    <h3>Community & Commons Early-Warning Diagnostics</h3>
+    <p>Zero-text Behavioral Veil monitors detecting gatekeeping retention collapse, Braess ping-pong, and post-crisis second-shock hypergraph rupture purely from interaction structure.</p>
+    <div><span class="fqn">TheiaCommunities.CommunityVeilWave2PostCrisisLaws.r96_calm_pooling_vs_second_shock_hypergraph_rupture_bifurcation</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-communities</code>, <code>relic</code> · <strong>Boundary:</strong> Constructive structural early-warning models, not empirical sociology or election polling fits.</div>
+</article>
+<article class="card olive" id="arena-08">
+  <div>
+    <div class="card-meta"><span>Arena #08</span><span>Pillars II · V</span></div>
+    <h3>Swarm Governance, BFT & Non-Interference Sandboxing</h3>
+    <p>Constitutional swarm governors granting zero-wait throughput to clean leaves while flagging covert side-task headroom drain, backed by async non-interference and single-epoch BFT.</p>
+    <div><span class="fqn">TheiaSwarms.Wave17ConstitutionalGovernor.cg_clean_leaf_zero_wait_exemption_and_throughput_advantage</span><br><span class="fqn">Arche.Phase.CTS13_14_ArityAndAsyncBFT.cts14b_composed_arbitrary_f_native_arity3_mult8_async_bft_relay_commit_machine</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>theia-swarms</code>, <code>arche-dynamics</code>, <code>relic</code> · <strong>Boundary:</strong> Fixed-support single-epoch BFT vs. rotating-active temporal-skew forgery (cts14a); multi-epoch reset remains open.</div>
+</article>
+<article class="card plum" id="arena-09">
+  <div>
+    <div class="card-meta"><span>Arena #09</span><span>Pillar IV (PHYSIS)</span></div>
+    <h3>Developmental & Embodied Sensorimotor Physics</h3>
+    <p>Atomic D1–D6 contracts, 3-prop Weber confinement, PL1–PL7 audit, nonnegative-ray τ=0 one-step correspondence, scalar contractive vs. finite-horizon Grönwall bounds, 5 conditional obstructions, and open worlds W1–W10.</p>
+    <div><span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_exact_positive_cone_leaky_weber_conjugacy</span><br><span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_obstruction_saddle_node_gap_infinite_horizon_divergence</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>physis-dynamics</code>, <code>physis-worlds</code>, <code>physis-lab</code> · <strong>Boundary:</strong> 5-tier firewall &amp; zero proprietary assets; 5 obstructions are conditional on fixed-coordinate representation, single-edge integer-multiplicity, unadjusted-parameter, and scheduling constraints—general nonlinear topological conjugacy remains open.</div>
+</article>
+<article class="card slate" id="arena-10">
+  <div>
+    <div class="card-meta"><span>Arena #10</span><span>Pillar III (ATLAS)</span></div>
+    <h3>White-Box LLM Forensics & Exact Weight Reads</h3>
+    <p>Native from-weights recomputation (residual → 0) recovering fixed-value aggregate attention kernels and gauge-invariant SwiGLU cubic tensors with zero hooks or learned surrogates.</p>
+    <div><span class="fqn">AtlasWhitebox.Attention.AggregateAttentionWrite.fixed_value_aggregate_iff</span><br><span class="fqn">AtlasWhitebox.SwiGLU.SwiGLUCubicTensorIdentifiability.swigluCubicForm_gauge_invariant</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>atlas-whitebox</code> · <strong>Boundary:</strong> Planted oblique LoRA reaches 1.000 recovery; dense pretrained cubic diagonal shares remain partial (0.44–0.55).</div>
+</article>
+<article class="card slate" id="arena-11">
+  <div>
+    <div class="card-meta"><span>Arena #11</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Surgical Weight Editing & Subspace Firewalls</h3>
+    <p>Exact 4-channel SwiGLU post-training diff decomposition, nonlinear subspace invariance firewalls, and zero-ghost prune-and-graft slot merging.</p>
+    <div><span class="fqn">AtlasWhitebox.Editing.PostTrainingSwiGLUDiffDecomposition.swiglu_nonlinear_four_channel_diff</span><br><span class="fqn">AtlasWhitebox.Editing.ZeroInterferenceSwiGLUMerging.prune_and_graft_base_drift_eq_pruned_tail</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>atlas-whitebox</code> · <strong>Boundary:</strong> Zero-ghost guarantees require verified disjoint slot support or explicit nullspace premises; failed premises are refused unmodified.</div>
+</article>
+<article class="card slate" id="arena-12">
+  <div>
+    <div class="card-meta"><span>Arena #12</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Zero-Silent-Error & Algebraic E₈ Inference</h3>
+    <p>Three-tier fused dispatch combining E₈ Padé wave atlases with scaling-safe frexp/ldexp norm enclosures (2^-600 safe) that escalate cleanly to exact fallback instead of silent error.</p>
+    <div><span class="fqn">AlgebraicInference.Runtime.FusedWholeModelAtlasRuntime.three_tier_fused_dispatch_zero_silent_error</span><br><span class="fqn">AlgebraicInference.Runtime.FusedWholeModelAtlasRuntime.rounded_chart_transport_margin_certifies_both_real_and_float_host</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>algebraic-inference</code> · <strong>Boundary:</strong> Local directional affine tubes close 24–30 layers; uniform whole-domain regional enclosures still expand on deep models.</div>
+</article>
+<article class="card slate" id="arena-13">
+  <div>
+    <div class="card-meta"><span>Arena #13</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Sequence Architectures, Doob RL & Condorcet DPO</h3>
+    <p>Three-level Doob martingale RL variance attribution with exact dyadic accounting, dual RPS DPO holonomy floors (8/225 &amp; 1/18), bounded-write DeltaNet, and Muon spectral gauge.</p>
+    <div><span class="fqn">SequenceOptim.Training.CertifiedTraitSelectionDynamics.doob_filtration_martingale_variance_decomposition</span><br><span class="fqn">SequenceOptim.Training.KLSoftmaxDuality.rps_directed_cycle_pinsker_floor_one_eighteenth</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>sequence-optim</code> · <strong>Boundary:</strong> Mid-sequence Doob filtration requires prefix conditional expectations; pure algebraic batch splits do not imply stochastic martingales.</div>
+</article>
+<article class="card slate" id="arena-14">
+  <div>
+    <div class="card-meta"><span>Arena #14</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Exact IEEE-754 Verification & Binary32 Galois DBMs</h3>
+    <p>Sound signed-rank binary32 Galois Difference Bound Matrices, exact round-to-nearest-even parity-flip transfer, Higham cancellation bounds, and sharp normalized read balls.</p>
+    <div><span class="fqn">ExactNumerics.DBM.Binary32MonotoneAbstractDomain.b32_galoisConnection</span><br><span class="fqn">VerificationKernel.Foundations.Numerics.FloatCancellationFlipLaw.higham_lemma_3_1</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>exact-numerics</code>, <code>verification-kernel</code> · <strong>Boundary:</strong> Certificates hold strictly at the declared IEEE-754 precision grain (binary32/binary64) and rounding mode.</div>
+</article>
+<article class="card slate" id="arena-15">
+  <div>
+    <div class="card-meta"><span>Arena #15</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Clearing Networks, FX Arbitrage, Hodge & Shapley</h3>
+    <p>Exact rational Gauss–Jordan Onsager Hodge decomposition, discrete-cent Eisenberg–Noe clearing lattices, formal cost-holonomy FX duality (executable certifier in relic-lenses), 3/5 (3,3) losing-bloc Shapley bounds, and Hall capacity.</p>
+    <div><span class="fqn">EconomicNetworks.SelfReference.DiscreteLatticeClearingNetworks.galois_nary_real_feasible_iff_lattice_feasible</span><br><span class="fqn">EconomicNetworks.Hodge.TwoBlocPivotality.exact_shuffle_grid_maximum</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>economic-networks</code> · <strong>Boundary:</strong> Certificates govern declared network ledgers and game structures, not empirical financial market forecasting.</div>
+</article>
+<article class="card slate" id="arena-16">
+  <div>
+    <div class="card-meta"><span>Arena #16</span><span>Pillar III (ATLAS)</span></div>
+    <h3>Computational Algebra, Tensors & Arithmetic Geometry</h3>
+    <p>Strassen tensor rank and border rank geometry, Hamming-square CAT(0) violation, Tseitin coboundary local blindness, and prime-carry arithmetic identities.</p>
+    <div><span class="fqn">FormalMathematics.Descent.TseitinProofComplexityAndLocalBlindness.tseitin_coboundary_sum_zero</span><br><span class="fqn">FormalMathematics.SelfReference.AbcNegativeSpaceConstraints.frey_jInv_eq_borger_carry_ratio</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>formal-mathematics</code> · <strong>Boundary:</strong> Conditional horizontal-shtuka admissibility premises remain explicitly separated from unconditional algebraic theorems.</div>
+</article>
+<article class="card plum" id="arena-17">
+  <div>
+    <div class="card-meta"><span>Arena #17</span><span>Pillar VI (GENESIS · Working ID)</span></div>
+    <h3>Emergent Matter, Local Observers & Conservation Obstructions</h3>
+    <p>Localized persistent packets, selectable drift, 2D plane/moving-square frames, multi-body encounters, guided rails/streams, 6-step local observers, and 7+ formal obstruction families.</p>
+    <div><span class="fqn">geodesic (10-axis capability ledger &amp; formal obstruction suite)</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>geodesic</code> <em>(display name configurable)</em> · <strong>Boundary:</strong> Exterior steering unresolved; exact local conserved totals obstructed; separate-recipe phenomena never merged without a joint witness.</div>
+</article>
+<article class="card" id="arena-18">
+  <div>
+    <div class="card-meta"><span>Arena #18</span><span>Cross-Library</span></div>
+    <h3>Verification Kernel & Stratified Cross-Domain Bridges</h3>
+    <p>Portable Layer-0 verdict kernel, Layer-0 4-state applicability spec (Layer-1 exact / bounded_incomplete), and 3-tier formal bridge discipline separating exact quotients and specializations from compatibility analogies.</p>
+    <div><span class="fqn">VerificationKernel.Mechanics.Recovered.NormalizedReadBall.sub_chart</span><br><span class="fqn">VerificationKernel.Mechanics.Recovered.lower_envelope_le_certificate</span></div>
+  </div>
+  <div class="card-foot"><strong>Repos:</strong> <code>verification-kernel</code>, <code>relic-lenses</code>, all collections · <strong>Boundary:</strong> Tier-3 compatibility bundles P(A) ∧ Q(B) certify joint kernel consistency only, never an unproved state-space quotient.</div>
+</article>
+
+  </div>
+
+  <h2 class="section-title">Part 3 — Complete 18-Arena Master Reference Table</h2>
+  <table>
+    <thead><tr><th class="num">#</th><th>Arena</th><th>Pillar / Collection</th><th>Packages</th><th>Honest Scope Boundary</th></tr></thead>
+    <tbody>
+      <tr><td class="num">01</td><td><strong>Emergent Hypergraph Dynamics & Phase Museum</strong></td><td>Pillars I · II</td><td><code>arche-dynamics</code>, <code>theia-dynamics</code></td><td>Instantaneous target bound needs r_i ∈ (0,1] &amp; |z(0)| ≤ 1 for trajectories; linear eigenvalue |λ|&gt;1 crossing ≠ global nonlinear Hopf.</td></tr>
+<tr><td class="num">02</td><td><strong>Clockless QDI Silicon & Verified Compilers</strong></td><td>Pillar II</td><td><code>theia-silicon</code></td><td>Uniform-family universality scales with counter/tape size; fixed-N instances are finite-capacity machines.</td></tr>
+<tr><td class="num">03</td><td><strong>Analog Kirchhoff Crossbars, Photonics & Cryo-QEC</strong></td><td>Pillar II</td><td><code>theia-dynamics</code>, <code>theia-algorithms</code></td><td>0.0 W applies strictly to idealized G_off=0 mathematical circuits; active switching dissipates heat (r45, r65); no silicon bench test claimed.</td></tr>
+<tr><td class="num">04</td><td><strong>ECC, Zero-Error Capacity & Sparse Compressed Sensing</strong></td><td>Pillar II</td><td><code>theia-dynamics</code>, <code>theia-algorithms</code></td><td>Hamming d_min=3 heals 1-bit faults (2-bit aliasing converse); coherent collinearity blocks unique 1-sparse recovery.</td></tr>
+<tr><td class="num">05</td><td><strong>Biophysics, Mass-Action CRN & Pre-Genetic Models</strong></td><td>Pillars I · II</td><td><code>theia-biophysics</code>, <code>theia-dynamics</code></td><td>Deterministic QSS (not low-copy Gillespie kinetics); ℤ/11ℤ conformer coverage (154/165 vs 165/165) strictly at point extent N=11.</td></tr>
+<tr><td class="num">06</td><td><strong>Classical Algorithms, Causal Clamping & Control</strong></td><td>Pillar II</td><td><code>theia-algorithms</code>, <code>theia-dynamics</code></td><td>Definite Horn-SAT compiles cleanly (not NP-complete 3-SAT); Pearl do(X) clamping explicitly refuses cyclic graphs.</td></tr>
+<tr><td class="num">07</td><td><strong>Community & Commons Early-Warning Diagnostics</strong></td><td>Pillars II · V</td><td><code>theia-communities</code>, <code>relic</code></td><td>Constructive structural early-warning models, not empirical sociology or election polling fits.</td></tr>
+<tr><td class="num">08</td><td><strong>Swarm Governance, BFT & Non-Interference Sandboxing</strong></td><td>Pillars II · V</td><td><code>theia-swarms</code>, <code>arche-dynamics</code>, <code>relic</code></td><td>Fixed-support single-epoch BFT vs. rotating-active temporal-skew forgery (cts14a); multi-epoch reset remains open.</td></tr>
+<tr><td class="num">09</td><td><strong>Developmental & Embodied Sensorimotor Physics</strong></td><td>Pillar IV (PHYSIS)</td><td><code>physis-dynamics</code>, <code>physis-worlds</code>, <code>physis-lab</code></td><td>5-tier firewall &amp; zero proprietary assets; 5 obstructions are conditional on fixed-coordinate representation, single-edge integer-multiplicity, unadjusted-parameter, and scheduling constraints—general nonlinear topological conjugacy remains open.</td></tr>
+<tr><td class="num">10</td><td><strong>White-Box LLM Forensics & Exact Weight Reads</strong></td><td>Pillar III (ATLAS)</td><td><code>atlas-whitebox</code></td><td>Planted oblique LoRA reaches 1.000 recovery; dense pretrained cubic diagonal shares remain partial (0.44–0.55).</td></tr>
+<tr><td class="num">11</td><td><strong>Surgical Weight Editing & Subspace Firewalls</strong></td><td>Pillar III (ATLAS)</td><td><code>atlas-whitebox</code></td><td>Zero-ghost guarantees require verified disjoint slot support or explicit nullspace premises; failed premises are refused unmodified.</td></tr>
+<tr><td class="num">12</td><td><strong>Zero-Silent-Error & Algebraic E₈ Inference</strong></td><td>Pillar III (ATLAS)</td><td><code>algebraic-inference</code></td><td>Local directional affine tubes close 24–30 layers; uniform whole-domain regional enclosures still expand on deep models.</td></tr>
+<tr><td class="num">13</td><td><strong>Sequence Architectures, Doob RL & Condorcet DPO</strong></td><td>Pillar III (ATLAS)</td><td><code>sequence-optim</code></td><td>Mid-sequence Doob filtration requires prefix conditional expectations; pure algebraic batch splits do not imply stochastic martingales.</td></tr>
+<tr><td class="num">14</td><td><strong>Exact IEEE-754 Verification & Binary32 Galois DBMs</strong></td><td>Pillar III (ATLAS)</td><td><code>exact-numerics</code>, <code>verification-kernel</code></td><td>Certificates hold strictly at the declared IEEE-754 precision grain (binary32/binary64) and rounding mode.</td></tr>
+<tr><td class="num">15</td><td><strong>Clearing Networks, FX Arbitrage, Hodge & Shapley</strong></td><td>Pillar III (ATLAS)</td><td><code>economic-networks</code></td><td>Certificates govern declared network ledgers and game structures, not empirical financial market forecasting.</td></tr>
+<tr><td class="num">16</td><td><strong>Computational Algebra, Tensors & Arithmetic Geometry</strong></td><td>Pillar III (ATLAS)</td><td><code>formal-mathematics</code></td><td>Conditional horizontal-shtuka admissibility premises remain explicitly separated from unconditional algebraic theorems.</td></tr>
+<tr><td class="num">17</td><td><strong>Emergent Matter, Local Observers & Conservation Obstructions</strong></td><td>Pillar VI (GENESIS · Working ID)</td><td><code>geodesic</code> <em>(display name configurable)</em></td><td>Exterior steering unresolved; exact local conserved totals obstructed; separate-recipe phenomena never merged without a joint witness.</td></tr>
+<tr><td class="num">18</td><td><strong>Verification Kernel & Stratified Cross-Domain Bridges</strong></td><td>Cross-Library</td><td><code>verification-kernel</code>, <code>relic-lenses</code>, all collections</td><td>Tier-3 compatibility bundles P(A) ∧ Q(B) certify joint kernel consistency only, never an unproved state-space quotient.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Provenance, Licensing &amp; Release Colophon (Target: January 1, 2027 · Core <code>0.1.6</code> / Expansion <code>0.1.4</code>):</strong> Research questions, mathematical architecture, and adversarial falsification standards were directed by Phoenix; Lean 4 formalizations and executable software were co-developed with AI research agents and checked independently by the Lean 4 kernel (<code>0 sorry</code>, three standard axioms) and executable counterexample suites. All 19 repositories are hosted at <code>github.com/OperatorPhoenix</code> under <code>MITNC-1.1 (LicenseRef-MITNC-1.1)</code> (software &amp; Lean 4 packages) and <code>MITNC-1.1</code> (explanatory prose, books, field cards &amp; manuscripts). Primary declarations are separated cleanly from compiler auxiliaries and from independently demonstrated Python runtime capabilities (<code>pip install theia-dynamics physis-dynamics relic-lenses geodesic</code>; <code>import theia_dynamics as theia</code>, <code>import physis_dynamics as physis</code>).
+  </div>
+</div>
+</body>
+</html>

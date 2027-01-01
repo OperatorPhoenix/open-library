@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use this software, formal proof library, or research manuscript collection, please cite
+  it using the metadata below (released under MITNC-1.1).
+type: software
+title: 'The Project: An Open Research Library by Phoenix'
+version: 0.1.0
+date-released: '2027-01-01'
+authors:
+- family-names: Phoenix
+  alias: OperatorPhoenix
+  website: https://github.com/OperatorPhoenix
+repository-code: https://github.com/OperatorPhoenix/open-library
+url: https://github.com/OperatorPhoenix/open-library
+license-url: https://github.com/OperatorPhoenix/open-library/blob/main/LICENSE
+abstract: Plain-English guides, seventeen standalone scientific manuscripts with self-contained references,
+  five relational-agency books, and links to nineteen standalone Lean 4 and Python packages spanning saturating
+  hypergraph dynamics, clockless silicon, white-box neural forensics, exact IEEE-754 numerics, discrete
+  clearing lattices, developmental physics, relational agency, and emergent local structures.
+keywords:
+- formal-verification
+- lean4
+- dynamical-systems
+- mechanistic-interpretability
+- computer-arithmetic
+- economic-networks
+- open-research-library

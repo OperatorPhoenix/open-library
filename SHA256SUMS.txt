@@ -1,0 +1,61 @@
+# Open Research Library — MITNC-1.1 Artifact Checksums & Bare-Git HEADs (2027-01-01)
+# GitHub Namespace: https://github.com/OperatorPhoenix | License: LicenseRef-MITNC-1.1 | SOURCE_DATE_EPOCH: 1798761600
+#
+7adcb347da3ef109d5e829b00e778208c1c1e393c188b90598064a49e0a93562  arche_dynamics-0.1.6.tar.gz
+61b4c64b1682ed8beed2a718b7714b2293b57e6c26b8f3dc4bc9e57dd7434653  arche_dynamics-0.1.6-py3-none-any.whl
+5955c1f0c644d10e48ddfb4e07c7be78f212837b472d6fad0a2b1ed2db857a97  verification_kernel-0.1.6.tar.gz
+30dd819967612d8223bcdcb3ecfd77529914ad1f8efeb17c2cd5e3f3d20388f6  verification_kernel-0.1.6-py3-none-any.whl
+2bdd904023f06e2c59d573ec435aa34b08f504cc6cd7d6b2e934ca5ca1fe3b72  formal_mathematics-0.1.6.tar.gz
+43cd268ee14ec48cc209b6f95157e25e062d768bb44204d25190f83ea7109349  formal_mathematics-0.1.6-py3-none-any.whl
+3bbe88d3a4baa1503c048788fbf6f8db3f055c784dbf1748d39acc5796777ca2  genesis_dynamics-0.1.4.tar.gz
+90730355d52b6023d2256c746a6233bf6fa98086de3aacad914143de078cb4c7  genesis_dynamics-0.1.4-py3-none-any.whl
+477b8838d874a3c796b6eebc0f9f24579a80c40f2fe515d3dd1cbec6fb10b0f2  theia_dynamics-0.1.6.tar.gz
+9d9b1779ce22f2b60ba483822598e943fb5af3cc6aa9ef6ff07e598f76f46965  theia_dynamics-0.1.6-py3-none-any.whl
+c4a00821125c386965f5f09747126da15922846bdcf90e44648c0cf59b149b0a  exact_numerics-0.1.6.tar.gz
+3ff3df987413d0da545cae1f3131f8c87db7fcc4deb39b10d35a6537281d0079  exact_numerics-0.1.6-py3-none-any.whl
+9fe98360ae9f14361362e2c6280a584299ffbe0af666396f9cb5ff5d9e600b30  economic_networks-0.1.6.tar.gz
+daf1edd9644b849f4908c25c3de210decf33c361f2816161154db09628d8c4cd  economic_networks-0.1.6-py3-none-any.whl
+2d31ca0c02d1be869f237816adc87cc191edb4fb41fa990fc9934875874c0d9e  algebraic_inference-0.1.6.tar.gz
+7e30c43ebd97f3652d05ce151f47767b8109f4bda2f4b62cf9d4fdb9eaa7473c  algebraic_inference-0.1.6-py3-none-any.whl
+fddae5304ee957591e5c943647ce2b74fa0777ea485d43077beddf011cc2bcae  theia_silicon-0.1.6.tar.gz
+c44ea4ec214c297e473b0e66917a2ba621810c48dd7127be39e387277b3d6175  theia_silicon-0.1.6-py3-none-any.whl
+14bcdcfde4ceeda304010b8d51b93412bf9b9d715f331019de78266a62698b8b  theia_communities-0.1.6.tar.gz
+1703e41a82bc1fe43afd9b5ebda3c2a1b19cb398e360d60cec998df5b55c1dce  theia_communities-0.1.6-py3-none-any.whl
+ac9fa53980bc3b9830564f03cc57574eccad50510d362aaf46c31a79c8726d3a  theia_swarms-0.1.6.tar.gz
+5d23bf1538359f6d78b4032da8ab33993976cadbc4249371132491542f64152f  theia_swarms-0.1.6-py3-none-any.whl
+34d224525dfefdc70fd8ca3f016469211e263b661c192850a6cbae5d6d9474a7  relic_lenses-0.1.6.tar.gz
+3a74c04ad48dcd065da8a771f548ae746a84549b16bc439cdf4beb8e9ca1281d  relic_lenses-0.1.6-py3-none-any.whl
+ffbb5e64d29063a003adaeec811e6c5d43ef365000903ff6feefae29e24baebe  theia_biophysics-0.1.4.tar.gz
+f1a098376f76d2ab719701774ea16a1aa29000a1a69f32b5c24d1e8d915b4061  theia_biophysics-0.1.4-py3-none-any.whl
+334078aa669cc2ac027e5d611deb914a11aaf8008129a0ef607da5435339f6b9  theia_algorithms-0.1.4.tar.gz
+ddec3f52f979707b1fd93ef08775c5226cb4fbe7523da683335ff1f78b8ea74b  theia_algorithms-0.1.4-py3-none-any.whl
+25377187893d792b72a04ffc44c926cdba277c6684dc2d70013c0e6eb3b77530  physis_dynamics-0.1.4.tar.gz
+17808030991aaef994a1277394f979bf1b343704162efbe6650aec8dd764a3eb  physis_dynamics-0.1.4-py3-none-any.whl
+0ee5c83e8d466e14fb76bb6e87ffc51b8eacfd74ff427e6e10d4b1bf3fb6e97b  sequence_optim-0.1.6.tar.gz
+3e40d0eca9d218f42b2de301b0e66abee44b2cbc390c3504f64e3dcac937f1a5  sequence_optim-0.1.6-py3-none-any.whl
+bb1b47e1bf7ecf5235c1207bb3ab998f1bbfc558567d53d5845bcb91afeb2dd4  physis_worlds-0.1.4.tar.gz
+220f27b68ffecf05a7454786106ecd3e579189d6815431c2dc436b7748cc0996  physis_worlds-0.1.4-py3-none-any.whl
+01d28757fb00c7e0a9bec726f53f2afcb5cfe24e048f3c0fe3ca37a6fbbc27a8  atlas_whitebox-0.1.6.tar.gz
+4745ba00ed5263760f8dc5d2e71e0ca2915008a7aa3e9cace824917efe047581  atlas_whitebox-0.1.6-py3-none-any.whl
+1dbefab8b1f4c16d8529165ee57acce8c4d0daa4f710216189a2db912963a775  physis_lab-0.1.4.tar.gz
+a5d646232a242edffb51e6caf0feb276fd974388e31ed3d0ac622ac40eb9fd8f  physis_lab-0.1.4-py3-none-any.whl
+#
+# 3cbd3cfec0485488802f16dff85454d3200ad187  arche-dynamics  v0.1.6  https://github.com/OperatorPhoenix/arche-dynamics
+# 2f642f4fa5e81e873d0d80839e2ce054700ce51d  verification-kernel  v0.1.6  https://github.com/OperatorPhoenix/verification-kernel
+# ca5b67672d77ba196ff7ca3bfe8378bef4423fdf  formal-mathematics  v0.1.6  https://github.com/OperatorPhoenix/formal-mathematics
+# 84203eb0b99d99dcaba8cbb4ff65720ebab3df2c  genesis  v0.1.4  https://github.com/OperatorPhoenix/genesis
+# 18d6bb9cb1964e4b4ac946be819caa6ba33eebf4  theia  v0.1.6  https://github.com/OperatorPhoenix/theia
+# 222d8dbd106f65b24145c0f34ed160aba1bc1fd9  exact-numerics  v0.1.6  https://github.com/OperatorPhoenix/exact-numerics
+# 406d0de6985b3b8e88609d731c1a5b0ae08af45a  economic-networks  v0.1.6  https://github.com/OperatorPhoenix/economic-networks
+# 56dfdd3a314c09700b64be6775fc3490d0012a42  algebraic-inference  v0.1.6  https://github.com/OperatorPhoenix/algebraic-inference
+# 81a2361f18d6a75339fb37fd6127550b60eb9631  theia-silicon  v0.1.6  https://github.com/OperatorPhoenix/theia-silicon
+# 389547612188ed1f43bf090f4485949b517c5a7b  theia-communities  v0.1.6  https://github.com/OperatorPhoenix/theia-communities
+# 3c9f6a696acde5604585f2de2c5d13c1d34c2481  theia-swarms  v0.1.6  https://github.com/OperatorPhoenix/theia-swarms
+# 83d7cd6bf91b53c1856e194a4719b1bf20161aa2  relic  v0.1.6  https://github.com/OperatorPhoenix/relic
+# 78165c2f2a325449f13c7a8e05fe6b01ad66cdd4  theia-biophysics  v0.1.4  https://github.com/OperatorPhoenix/theia-biophysics
+# b4d43eb4a1acf9993518577055c963598e48fdf1  theia-algorithms  v0.1.4  https://github.com/OperatorPhoenix/theia-algorithms
+# c6be68243890d6ce876d8d30cddce10f192dd263  physis  v0.1.4  https://github.com/OperatorPhoenix/physis
+# bd5bc687abb7b74c4ad64efd63a76e34a0f9f13a  sequence-optim  v0.1.6  https://github.com/OperatorPhoenix/sequence-optim
+# 83f49e3a4f4a9c482bf57fd52ba14fea166429a3  physis-worlds  v0.1.4  https://github.com/OperatorPhoenix/physis-worlds
+# f3ad71494fbed77b9d706eba5953a4b4750bf0aa  atlas-whitebox  v0.1.6  https://github.com/OperatorPhoenix/atlas-whitebox
+# 904fdf06b7fc920d920bb1b56fa077d3b2f83bfc  physis-lab  v0.1.4  https://github.com/OperatorPhoenix/physis-lab

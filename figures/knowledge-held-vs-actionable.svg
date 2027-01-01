@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Knowledge Held Internally vs. Actionable Across the Decision Boundary</title>
+  <desc id="desc">Architectural contrast between passive readout (an external probe decodes internal state s with 100% accuracy, yet insufficient downstream shunt leverage d_H prevents altering the action gate) and causal actionability (state s is wired across the decision boundary with d_H &gt; E/(theta+tau) - a to shift behavior, THEIA r26 / thresholdPullback). Bottom callout notes RELIC's separate 3-axis Having-vs-Reading state space (L, U, A): Substrate Persistence, Automatic Update, and Native Access, which cannot collapse to one binary test.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --divider: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #f1f5f9;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #be123c;
+      --red-bg: #ffe4e6;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #161b22;
+        --card: #0d1117;
+        --border: #30363d;
+        --divider: #21262d;
+        --ink: #e6edf3;
+        --muted: #8b949e;
+        --soft: #1c2128;
+        --blue: #58a6ff;
+        --blue-bg: #13233a;
+        --teal: #3fb950;
+        --teal-bg: #11281d;
+        --amber: #d29922;
+        --amber-bg: #2c2210;
+        --red: #f85149;
+        --red-bg: #321619;
+      }
+    }
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .title { font-size: 19px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: var(--muted); }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; }
+    .small { font-size: 12px; fill: var(--muted); }
+    .badge { font-size: 11.5px; font-weight: 700; }
+  </style>
+
+  <defs>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--blue)"/>
+    </marker>
+    <marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--teal)"/>
+    </marker>
+    <marker id="ar-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">Holding Information Internally vs. Having Actionable Access</text>
+  <text x="28" y="59" class="subtitle">Perfect external readout does not prove a system can use an internal state to change its own behavior (THEIA r26 / RELIC)</text>
+
+  <!-- LEFT PANEL: Held / Readable only ("Reading") -->
+  <rect x="24" y="76" width="406" height="284" rx="10" fill="var(--card)" stroke="var(--amber)" stroke-opacity="0.6" stroke-width="1.4"/>
+  <text x="42" y="103" class="panel-title">A. Held Only ("Reading")</text>
+  <rect x="284" y="87" width="130" height="22" rx="11" fill="var(--amber-bg)"/>
+  <text x="349" y="102" text-anchor="middle" class="badge" fill="var(--amber)">ZERO CAUSAL EFFECT</text>
+
+  <!-- Formula above boundary -->
+  <text x="228" y="132" text-anchor="middle" class="small mono" fill="var(--red)">d_H &#x2264; E/(&#x03B8;+&#x03C4;) &#x2212; a  (blocked)</text>
+
+  <!-- Internal state box left -->
+  <rect x="44" y="144" width="136" height="62" rx="8" fill="var(--blue-bg)" stroke="var(--blue)"/>
+  <text x="112" y="169" text-anchor="middle" class="label" fill="var(--blue)">Internal State s</text>
+  <text x="112" y="189" text-anchor="middle" class="small">hazard encoded</text>
+
+  <!-- External probe readout -->
+  <path d="M 112 206 L 112 246" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar-blue)"/>
+  <rect x="44" y="252" width="154" height="52" rx="8" fill="var(--soft)" stroke="var(--blue)" stroke-opacity="0.5"/>
+  <text x="121" y="274" text-anchor="middle" class="label" fill="var(--blue)">External Probe</text>
+  <text x="121" y="292" text-anchor="middle" class="small mono">100% readout OK</text>
+
+  <!-- Decision boundary wall -->
+  <line x1="228" y1="142" x2="228" y2="306" stroke="var(--red)" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="228" y="324" text-anchor="middle" class="small" fill="var(--red)">decision boundary</text>
+
+  <!-- Blocked link across boundary -->
+  <line x1="180" y1="175" x2="218" y2="175" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="221" y1="167" x2="235" y2="183" stroke="var(--red)" stroke-width="2.4"/>
+  <line x1="235" y1="167" x2="221" y2="183" stroke="var(--red)" stroke-width="2.4"/>
+
+  <!-- Action gate left -->
+  <rect x="266" y="144" width="144" height="62" rx="8" fill="var(--soft)" stroke="var(--border)"/>
+  <text x="338" y="169" text-anchor="middle" class="label">Action Gate</text>
+  <text x="338" y="189" text-anchor="middle" class="small">output unchanged</text>
+
+  <text x="42" y="348" class="small">An outside reader decodes s, yet flipping s cannot move the action.</text>
+
+  <!-- RIGHT PANEL: Actionable ("Having") -->
+  <rect x="450" y="76" width="406" height="284" rx="10" fill="var(--card)" stroke="var(--teal)" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="468" y="103" class="panel-title">B. Actionable Access ("Having")</text>
+  <rect x="708" y="87" width="132" height="22" rx="11" fill="var(--teal-bg)"/>
+  <text x="774" y="102" text-anchor="middle" class="badge" fill="var(--teal)">CAUSALLY WIRED</text>
+
+  <!-- Formula above boundary -->
+  <text x="654" y="132" text-anchor="middle" class="small mono" fill="var(--teal)">d_H &gt; E/(&#x03B8;+&#x03C4;) &#x2212; a  (active)</text>
+
+  <!-- Internal state box right -->
+  <rect x="470" y="144" width="136" height="62" rx="8" fill="var(--blue-bg)" stroke="var(--blue)"/>
+  <text x="538" y="169" text-anchor="middle" class="label" fill="var(--blue)">Internal State s</text>
+  <text x="538" y="189" text-anchor="middle" class="small">hazard encoded</text>
+
+  <!-- Decision boundary right -->
+  <line x1="654" y1="142" x2="654" y2="232" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="654" y="226" text-anchor="middle" class="small" fill="var(--teal)">decision boundary</text>
+
+  <!-- Active causal arrow across boundary -->
+  <line x1="606" y1="175" x2="684" y2="175" stroke="var(--teal)" stroke-width="3" marker-end="url(#ar-teal)"/>
+
+  <!-- Action gate right -->
+  <rect x="692" y="144" width="144" height="62" rx="8" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="764" y="169" text-anchor="middle" class="label" fill="var(--teal)">Action Gate</text>
+  <text x="764" y="189" text-anchor="middle" class="small" fill="var(--teal)">behavior shifts!</text>
+
+  <!-- Counterfactual outcome box -->
+  <rect x="470" y="246" width="366" height="66" rx="8" fill="var(--soft)" stroke="var(--divider)"/>
+  <text x="486" y="270" class="label">Exact Shunt-Leverage Condition:</text>
+  <text x="486" y="290" class="small">Counterfactual action change occurs iff downstream shunt</text>
+  <text x="486" y="305" class="small">coupling exceeds the gate's invariance tube.</text>
+
+  <text x="468" y="348" class="small">Internal state directly alters downstream decisions across the gate.</text>
+
+  <!-- Bottom footer -->
+  <rect x="24" y="374" width="832" height="48" rx="8" fill="var(--card)" stroke="var(--border)"/>
+  <text x="40" y="395" class="label">Companion RELIC 3-Axis Split (L, U, A): <tspan font-weight="400" fill="var(--muted)">Substrate Persistence &#x00D7; Automatic Update &#x00D7; Native Access</tspan></text>
+  <text x="40" y="413" class="small">Separate from r26 shunt actionability; {0,1}&#x00B3; cannot collapse to one binary test (KV-cache vs. scratchpad vs. live weights).</text>
+</svg>

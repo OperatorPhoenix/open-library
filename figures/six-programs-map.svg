@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" width="880" height="530" role="img" aria-labelledby="title desc">
+  <title id="title">Map of the Open Research Library: Six Peer Programs and Independent Companions</title>
+  <desc id="desc">Orienting map of the six peer research programs (ARCHE, THEIA, ATLAS, PHYSIS, RELIC, and GENESIS) plus two independent mathematical and economic companions (formal-mathematics and economic-networks). Solid arrows show direct proved mathematical or Lean 4 dependencies; dashed connectors show conceptual or diagnostic parallels across independent mathematical foundations, without claiming all 19 repositories derive from one equation.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --divider: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #f1f5f9;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --slate: #334155;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --cyan: #0369a1;
+      --cyan-bg: #e0f2fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #161b22;
+        --card: #0d1117;
+        --border: #30363d;
+        --divider: #21262d;
+        --ink: #e6edf3;
+        --muted: #8b949e;
+        --soft: #1c2128;
+        --blue: #58a6ff;
+        --blue-bg: #13233a;
+        --teal: #3fb950;
+        --teal-bg: #11281d;
+        --purple: #bc8cff;
+        --purple-bg: #261a3b;
+        --amber: #d29922;
+        --amber-bg: #2c2210;
+        --slate: #8b949e;
+        --rose: #f85149;
+        --rose-bg: #321619;
+        --cyan: #39c5cf;
+        --cyan-bg: #0f2c33;
+      }
+    }
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .title { font-size: 19px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: var(--muted); }
+    .card-title { font-size: 14.5px; font-weight: 700; }
+    .label { font-size: 12.5px; font-weight: 600; }
+    .small { font-size: 11.5px; fill: var(--muted); }
+    .pkg { font-size: 11px; fill: var(--muted); }
+  </style>
+
+  <defs>
+    <marker id="dep-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="522" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">Map of the Open Research Library: Six Peer Programs &amp; Companions</text>
+  <text x="28" y="59" class="subtitle">Solid arrows mark proved mathematical dependencies; dashed lines mark conceptual or diagnostic parallels across independent foundations</text>
+
+  <!-- Connectors behind cards -->
+  <!-- Solid proved dependencies -->
+  <!-- ARCHĒ -> THEIA -->
+  <line x1="286" y1="138" x2="314" y2="138" stroke="var(--ink)" stroke-width="2" marker-end="url(#dep-arrow)"/>
+  <!-- ARCHĒ -> PHYSIS (scoped bridge) -->
+  <line x1="154" y1="198" x2="154" y2="232" stroke="var(--ink)" stroke-width="2" marker-end="url(#dep-arrow)"/>
+  <text x="162" y="220" class="small">scoped &#x03C4;=0 bridge</text>
+  <!-- THEIA -> RELIC -->
+  <line x1="440" y1="198" x2="440" y2="232" stroke="var(--ink)" stroke-width="2" marker-end="url(#dep-arrow)"/>
+  <text x="448" y="220" class="small">bridge laws</text>
+  <!-- ATLAS (verification-kernel) -> RELIC & economic-networks via clean gutter x=579 -->
+  <path d="M 620 198 L 558 232" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#dep-arrow)"/>
+  <path d="M 606 198 L 579 218 L 579 380" fill="none" stroke="var(--ink)" stroke-width="1.7" opacity="0.7" marker-end="url(#dep-arrow)"/>
+
+  <!-- Dashed conceptual parallels -->
+  <!-- THEIA <-> ATLAS -->
+  <line x1="564" y1="138" x2="594" y2="138" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <!-- RELIC <-> GENESIS -->
+  <line x1="564" y1="296" x2="594" y2="296" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <!-- PHYSIS <-> RELIC -->
+  <line x1="286" y1="296" x2="314" y2="296" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <!-- ARCHĒ <-> GENESIS diagonal parallel -->
+  <path d="M 270 198 C 360 226, 540 226, 636 236" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- ROW 1: ARCHĒ, THEIA, ATLAS -->
+  <!-- 1. ARCHĒ -->
+  <rect x="24" y="82" width="262" height="116" rx="10" fill="var(--card)" stroke="var(--blue)" stroke-width="1.5"/>
+  <rect x="24" y="82" width="262" height="28" rx="10" fill="var(--blue-bg)"/>
+  <rect x="24" y="98" width="262" height="12" fill="var(--blue-bg)"/>
+  <text x="38" y="101" class="card-title" fill="var(--blue)">I. ARCH&#x0112;</text>
+  <text x="38" y="128" class="label">Saturating Hypergraph Dynamics</text>
+  <text x="38" y="147" class="small">Memory thresholds, clockless turn-taking,</text>
+  <text x="38" y="163" class="small">arity-compensated quotients &amp; BFT bounds</text>
+  <text x="38" y="185" class="pkg mono">arche-dynamics</text>
+
+  <!-- 2. THEIA -->
+  <rect x="314" y="82" width="250" height="116" rx="10" fill="var(--card)" stroke="var(--teal)" stroke-width="1.5"/>
+  <rect x="314" y="82" width="250" height="28" rx="10" fill="var(--teal-bg)"/>
+  <rect x="314" y="98" width="250" height="12" fill="var(--teal-bg)"/>
+  <text x="328" y="101" class="card-title" fill="var(--teal)">II. THEIA</text>
+  <text x="328" y="128" class="label">Circuits, Bio &amp; Structural Veils</text>
+  <text x="328" y="147" class="small">Silicon, algorithms, biophysics, zero-text</text>
+  <text x="328" y="163" class="small">community repair &amp; swarm governance</text>
+  <text x="328" y="185" class="pkg mono">theia + 5 domain packages</text>
+
+  <!-- 3. ATLAS -->
+  <rect x="594" y="82" width="262" height="116" rx="10" fill="var(--card)" stroke="var(--purple)" stroke-width="1.5"/>
+  <rect x="594" y="82" width="262" height="28" rx="10" fill="var(--purple-bg)"/>
+  <rect x="594" y="98" width="262" height="12" fill="var(--purple-bg)"/>
+  <text x="608" y="101" class="card-title" fill="var(--purple)">III. ATLAS</text>
+  <text x="608" y="128" class="label">White-Box Forensics &amp; Numerics</text>
+  <text x="608" y="147" class="small">Weight-native LLM reads, training credit,</text>
+  <text x="608" y="163" class="small">exact floating-point &amp; fail-closed kernel</text>
+  <text x="608" y="185" class="pkg mono">atlas-whitebox, verification-kernel + 3</text>
+
+  <!-- ROW 2: PHYSIS, RELIC, GENESIS -->
+  <!-- 4. PHYSIS -->
+  <rect x="24" y="238" width="262" height="116" rx="10" fill="var(--card)" stroke="var(--amber)" stroke-width="1.5"/>
+  <rect x="24" y="238" width="262" height="28" rx="10" fill="var(--amber-bg)"/>
+  <rect x="24" y="254" width="262" height="12" fill="var(--amber-bg)"/>
+  <text x="38" y="257" class="card-title" fill="var(--amber)">IV. PHYSIS</text>
+  <text x="38" y="284" class="label">Developmental &amp; Embodied Physics</text>
+  <text x="38" y="303" class="small">Continuous ODEs, discrete positive-cone</text>
+  <text x="38" y="319" class="small">models &amp; 5 conditional bridge obstructions</text>
+  <text x="38" y="341" class="pkg mono">physis, physis-worlds, physis-lab</text>
+
+  <!-- 5. RELIC -->
+  <rect x="314" y="238" width="250" height="116" rx="10" fill="var(--card)" stroke="var(--rose)" stroke-width="1.5"/>
+  <rect x="314" y="238" width="250" height="28" rx="10" fill="var(--rose-bg)"/>
+  <rect x="314" y="254" width="250" height="12" fill="var(--rose-bg)"/>
+  <text x="328" y="257" class="card-title" fill="var(--rose)">V. RELIC</text>
+  <text x="328" y="284" class="label">Relational Agency &amp; Epistemic Bounds</text>
+  <text x="328" y="303" class="small">Signed-memory scars, having vs. reading,</text>
+  <text x="328" y="319" class="small">sheaf audits &amp; 3-layer epistemic firewall</text>
+  <text x="328" y="341" class="pkg mono">relic (relic-lenses)</text>
+
+  <!-- 6. GENESIS -->
+  <rect x="594" y="238" width="262" height="116" rx="10" fill="var(--card)" stroke="var(--cyan)" stroke-width="1.5"/>
+  <rect x="594" y="238" width="262" height="28" rx="10" fill="var(--cyan-bg)"/>
+  <rect x="594" y="254" width="262" height="12" fill="var(--cyan-bg)"/>
+  <text x="608" y="257" class="card-title" fill="var(--cyan)">VI. GENESIS</text>
+  <text x="608" y="284" class="label">Emergent Localized Dynamics</text>
+  <text x="608" y="303" class="small">Moving structures, 6-step blind motion</text>
+  <text x="608" y="319" class="small">closure &amp; collision conservation walls</text>
+  <text x="608" y="341" class="pkg mono">genesis (genesis-dynamics)</text>
+
+  <!-- ROW 3: Independent Mathematical & Economic Companions -->
+  <rect x="24" y="382" width="832" height="86" rx="10" fill="var(--soft)" stroke="var(--border)" stroke-width="1.2"/>
+  <text x="40" y="403" class="label">Independent Mathematical &amp; Economic Companions (Standalone Foundations)</text>
+
+  <rect x="40" y="413" width="388" height="44" rx="6" fill="var(--card)" stroke="var(--border)"/>
+  <text x="52" y="431" class="label mono">formal-mathematics</text>
+  <text x="52" y="448" class="small">Boolean Fourier, tensor rank, CSP, prime-carry &amp; Mahler identities</text>
+
+  <rect x="444" y="413" width="396" height="44" rx="6" fill="var(--card)" stroke="var(--border)"/>
+  <text x="456" y="431" class="label mono">economic-networks</text>
+  <text x="456" y="448" class="small">Discrete clearing lattices, exact Hodge flows &amp; voting pivotality</text>
+
+  <!-- Legend Strip -->
+  <rect x="24" y="480" width="832" height="34" rx="8" fill="var(--card)" stroke="var(--divider)"/>
+  <line x1="42" y1="497" x2="78" y2="497" stroke="var(--ink)" stroke-width="2" marker-end="url(#dep-arrow)"/>
+  <text x="88" y="501" class="small">Direct Lean 4 / mathematical dependency</text>
+  <line x1="344" y1="497" x2="384" y2="497" stroke="var(--slate)" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="394" y="501" class="small">Conceptual or diagnostic parallel (independent math — no forced single-equation unity)</text>
+</svg>

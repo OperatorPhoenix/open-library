@@ -1,0 +1,23 @@
+# Typeset PDF Editions (`MITNC-1.1`)
+
+Mobile- and print-ready PDF editions corresponding to the Markdown manuscripts in [`../manuscripts/`](../manuscripts/) and [`../specialized/`](../specialized/), released under the MIT + No Capture License (`MITNC-1.1`, `LicenseRef-MITNC-1.1`):
+
+- [`executive_survey_8page.pdf`](executive_survey_8page.pdf) (`701 KB`)
+- [`P01.pdf`](P01.pdf) (`899 KB`)
+- [`P02.pdf`](P02.pdf) (`905 KB`)
+- [`P03.pdf`](P03.pdf) (`875 KB`)
+- [`P04.pdf`](P04.pdf) (`899 KB`)
+- [`P04A.pdf`](P04A.pdf) (`906 KB`)
+- [`P04B.pdf`](P04B.pdf) (`797 KB`)
+- [`P05.pdf`](P05.pdf) (`1040 KB`)
+- [`P05A.pdf`](P05A.pdf) (`904 KB`)
+- [`P05B.pdf`](P05B.pdf) (`917 KB`)
+- [`P06.pdf`](P06.pdf) (`1041 KB`)
+- [`P07.pdf`](P07.pdf) (`1034 KB`)
+- [`P07A.pdf`](P07A.pdf) (`970 KB`)
+- [`P07B.pdf`](P07B.pdf) (`898 KB`)
+- [`P07C.pdf`](P07C.pdf) (`803 KB`)
+- [`P08.pdf`](P08.pdf) (`1301 KB`)
+- [`P09.pdf`](P09.pdf) (`1173 KB`)
+- [`P10.pdf`](P10.pdf) (`1297 KB`)
+- [`technical_reference_a5_full_32p.pdf`](technical_reference_a5_full_32p.pdf) (`587 KB`)

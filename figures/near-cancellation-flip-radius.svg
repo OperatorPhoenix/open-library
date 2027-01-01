@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Same Output Margin, 21x Different Fragility: Quiet vs. Nearly Canceling Pathways</title>
+  <desc id="desc">Side-by-side comparison of two neural or memory decisions sharing the exact same net score (+0.5). Left: a quiet low-energy pathway (+0.5) has condition number 1 and flip radius 100%, surviving a 5% or 50% relative perturbation. Right: two large opposing pathways (+5.5 excitatory and -5.0 inhibitory) nearly cancel to +0.5, raising gross mass to 10.5 and collapsing the flip radius 21x to 4.8%, so a 5% perturbation flips the decision negative.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --divider: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #f1f5f9;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --red: #be123c;
+      --red-bg: #ffe4e6;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --zero: #64748b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #161b22;
+        --card: #0d1117;
+        --border: #30363d;
+        --divider: #21262d;
+        --ink: #e6edf3;
+        --muted: #8b949e;
+        --soft: #1c2128;
+        --blue: #58a6ff;
+        --blue-bg: #13233a;
+        --teal: #3fb950;
+        --teal-bg: #11281d;
+        --red: #f85149;
+        --red-bg: #321619;
+        --amber: #d29922;
+        --amber-bg: #2c2210;
+        --zero: #8b949e;
+      }
+    }
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .title { font-size: 19px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: var(--muted); }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; }
+    .small { font-size: 12px; fill: var(--muted); }
+    .badge { font-size: 12px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 700; }
+  </style>
+
+  <!-- Outer card -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">Same Output Margin, 21&#x00D7; Different Fragility</text>
+  <text x="28" y="59" class="subtitle">Identical net decision score (+0.5) hides a 21&#x00D7; collapse in adversarial flip radius when large opposing pathways nearly cancel</text>
+
+  <!-- LEFT PANEL: Quiet low-energy decision -->
+  <rect x="24" y="78" width="406" height="278" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+  <text x="42" y="106" class="panel-title">A. Quiet Low-Energy Pathway</text>
+  <rect x="304" y="89" width="110" height="24" rx="12" fill="var(--teal-bg)"/>
+  <text x="359" y="105" text-anchor="middle" class="badge" fill="var(--teal)">STABLE (&#x03BA; = 1)</text>
+
+  <!-- Zero axis left -->
+  <line x1="168" y1="126" x2="168" y2="230" stroke="var(--zero)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="168" y="245" text-anchor="middle" class="small mono">0.0</text>
+
+  <!-- Quiet bars (scale: 1 unit = 28px) -->
+  <text x="42" y="150" class="small">Positive pathway</text>
+  <rect x="168" y="135" width="14" height="22" rx="3" fill="var(--blue)"/>
+  <text x="190" y="151" class="val mono" fill="var(--blue)">+0.5</text>
+
+  <text x="42" y="182" class="small">Negative pathway</text>
+  <rect x="166" y="167" width="4" height="22" rx="2" fill="var(--divider)"/>
+  <text x="178" y="183" class="small mono">0.0 (no opposition)</text>
+
+  <line x1="42" y1="201" x2="412" y2="201" stroke="var(--divider)" stroke-width="1"/>
+  <text x="42" y="221" class="label">Net margin</text>
+  <rect x="168" y="207" width="14" height="20" rx="3" fill="var(--teal)"/>
+  <text x="190" y="222" class="val mono" fill="var(--teal)">+0.5  (gross mass G = 0.5)</text>
+
+  <!-- Left perturbation outcome box -->
+  <rect x="42" y="260" width="370" height="80" rx="8" fill="var(--soft)" stroke="var(--divider)"/>
+  <text x="56" y="281" class="label">Flip radius &#x03C1;<tspan baseline-shift="sub" font-size="10">flip</tspan> = 0.5 / 0.5 = <tspan class="mono" fill="var(--teal)">100%</tspan></text>
+  <text x="56" y="302" class="small">Under &#x00B1;5% perturbation (&#x03B5; = 0.05): worst margin = <tspan class="mono">+0.475 &gt; 0</tspan></text>
+  <text x="56" y="322" class="small">Even at &#x00B1;50% perturbation (&#x03B5; = 0.50): margin = <tspan class="mono" fill="var(--teal)">+0.250 (HOLDS)</tspan></text>
+
+  <!-- RIGHT PANEL: Nearly canceling opposing pathways -->
+  <rect x="450" y="78" width="406" height="278" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+  <text x="468" y="106" class="panel-title">B. Nearly Canceling Pathways</text>
+  <rect x="720" y="89" width="120" height="24" rx="12" fill="var(--red-bg)"/>
+  <text x="780" y="105" text-anchor="middle" class="badge" fill="var(--red)">FRAGILE (&#x03BA; = 21)</text>
+
+  <!-- Zero axis right -->
+  <line x1="670" y1="126" x2="670" y2="230" stroke="var(--zero)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="670" y="245" text-anchor="middle" class="small mono">0.0</text>
+
+  <!-- Opposing bars (scale: 1 unit = 24px -> +5.5 = 132px, -5.0 = 120px) -->
+  <text x="468" y="150" class="small">Positive (+0.5 + 5.0)</text>
+  <rect x="670" y="135" width="132" height="22" rx="3" fill="var(--blue)"/>
+  <text x="808" y="151" class="val mono" fill="var(--blue)">+5.5</text>
+
+  <text x="468" y="182" class="small">Negative</text>
+  <rect x="550" y="167" width="120" height="22" rx="3" fill="var(--red)"/>
+  <text x="678" y="183" class="val mono" fill="var(--red)">&#x2212;5.0</text>
+
+  <line x1="468" y1="201" x2="838" y2="201" stroke="var(--divider)" stroke-width="1"/>
+  <text x="468" y="221" class="label">Net margin</text>
+  <rect x="670" y="207" width="12" height="20" rx="3" fill="var(--amber)"/>
+  <text x="690" y="222" class="val mono" fill="var(--amber)">+0.5 (gross G = 10.5)</text>
+
+  <!-- Right perturbation outcome box -->
+  <rect x="468" y="260" width="370" height="80" rx="8" fill="var(--red-bg)" stroke="var(--red)" stroke-opacity="0.35"/>
+  <text x="482" y="281" class="label">Flip radius &#x03C1;<tspan baseline-shift="sub" font-size="10">flip</tspan> = 0.5 / 10.5 = <tspan class="mono" fill="var(--red)">4.76% (1/21)</tspan></text>
+  <text x="482" y="302" class="small">Under &#x00B1;5% perturbation: +5.225 &#x2212; 5.250 = <tspan class="mono" fill="var(--red)">&#x2212;0.025 (FLIPS!)</tspan></text>
+  <text x="482" y="322" class="small">Under &#x00B1;50% perturbation: margin = <tspan class="mono" fill="var(--red)">&#x2212;4.750 (CATASTROPHIC)</tspan></text>
+
+  <!-- Footer law callout -->
+  <rect x="24" y="370" width="832" height="50" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+  <text x="42" y="391" class="label">Exact Relative Flip-Radius Law: <tspan class="mono" fill="var(--blue)">&#x03C1;_flip = |E &#x2212; I| / (|E| + |I|) = 1 / &#x03BA;</tspan></text>
+  <text x="42" y="410" class="small">Larger cancellation (+10.2 vs. &#x2212;10.0) gives net +0.2, gross 20.2 &#x2192; &#x03C1;_flip &#x2248; 1.0% (101&#x00D7;). Scope: equal-bias normalized readout margins.</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Naive Group Averaging vs. Arity-Compensated Simplification</title>
+  <desc id="desc">Diagram comparing naive group averaging against arity-compensated scaling when expanding each macro-node of a mixed-order network into a 4-wire fiber (M = 4). Under naive fixed-gain expansion, unary edges scale by 4x while triadic edges scale by 64x, shifting relative interaction balance by 16x and distorting thresholds. Under arity-compensated scaling (micro-gain g/64 and unary multiplicity weight 4^2 = 16), both orders normalize to 1x and preserve exact macro-behavior on nonnegative states.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --divider: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #f1f5f9;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --red: #be123c;
+      --red-bg: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #161b22;
+        --card: #0d1117;
+        --border: #30363d;
+        --divider: #21262d;
+        --ink: #e6edf3;
+        --muted: #8b949e;
+        --soft: #1c2128;
+        --blue: #58a6ff;
+        --blue-bg: #13233a;
+        --teal: #3fb950;
+        --teal-bg: #11281d;
+        --red: #f85149;
+        --red-bg: #321619;
+        --purple: #bc8cff;
+        --purple-bg: #261a3b;
+      }
+    }
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .title { font-size: 19px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: var(--muted); }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; }
+    .small { font-size: 12px; fill: var(--muted); }
+    .badge { font-size: 11.5px; font-weight: 700; }
+  </style>
+
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--muted)"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--red)"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="title">Why Naive Group Averaging Breaks Mixed-Order Networks</text>
+  <text x="28" y="59" class="subtitle">Replacing each node with a 4-wire fiber (M = 4) scales unary (k = 1) vs. triadic (k = 3) terms differently unless arity is compensated</text>
+
+  <!-- TOP STRIP: Original Macro-Model -->
+  <rect x="24" y="76" width="832" height="90" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+  <text x="42" y="102" class="panel-title">Original Macro-Model (G<tspan baseline-shift="sub" font-size="11">0</tspan>)</text>
+  <text x="42" y="122" class="small">Nonnegative state z &#x2265; 0, gain g, leak g<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <text x="42" y="146" class="small">Two mixed interaction orders enter one target node:</text>
+
+  <!-- Unary box -->
+  <rect x="355" y="90" width="215" height="62" rx="8" fill="var(--blue-bg)" stroke="var(--blue)" stroke-opacity="0.4"/>
+  <circle cx="385" cy="121" r="13" fill="var(--blue)"/>
+  <text x="385" y="125" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">x</text>
+  <line x1="398" y1="121" x2="432" y2="121" stroke="var(--blue)" stroke-width="2" marker-end="url(#arr-muted)"/>
+  <text x="444" y="116" class="label" fill="var(--blue)">Unary term (k = 1)</text>
+  <text x="444" y="135" class="small mono">weight: m<tspan baseline-shift="sub" font-size="9">1</tspan> &#x00B7; x</text>
+
+  <!-- Triadic box -->
+  <rect x="590" y="90" width="248" height="62" rx="8" fill="var(--purple-bg)" stroke="var(--purple)" stroke-opacity="0.4"/>
+  <circle cx="614" cy="108" r="8" fill="var(--purple)"/>
+  <circle cx="614" cy="126" r="8" fill="var(--purple)"/>
+  <circle cx="614" cy="144" r="8" fill="var(--purple)"/>
+  <path d="M 624 108 L 652 121 M 624 126 L 652 121 M 624 144 L 652 121" stroke="var(--purple)" stroke-width="1.8"/>
+  <text x="664" y="116" class="label" fill="var(--purple)">Triadic term (k = 3)</text>
+  <text x="664" y="135" class="small mono">weight: m<tspan baseline-shift="sub" font-size="9">3</tspan> &#x00B7; x&#x00B7;y&#x00B7;z</text>
+
+  <!-- Split arrows down -->
+  <line x1="260" y1="166" x2="225" y2="192" stroke="var(--red)" stroke-width="2" marker-end="url(#arr-red)"/>
+  <line x1="620" y1="166" x2="655" y2="192" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- LEFT BOTTOM: Naive Group Averaging -->
+  <rect x="24" y="196" width="406" height="196" rx="10" fill="var(--card)" stroke="var(--red)" stroke-opacity="0.6" stroke-width="1.4"/>
+  <text x="42" y="222" class="panel-title">Naive 4-Wire Expansion (Fixed Gain g)</text>
+  <rect x="322" y="205" width="94" height="22" rx="11" fill="var(--red-bg)"/>
+  <text x="369" y="220" text-anchor="middle" class="badge" fill="var(--red)">DISTORTED</text>
+
+  <!-- Bars showing 4x vs 64x -->
+  <text x="42" y="254" class="label">Unary (k = 1): M&#x00B9; = <tspan class="mono" fill="var(--blue)">4&#x00D7;</tspan> micro-terms</text>
+  <rect x="42" y="263" width="22" height="16" rx="3" fill="var(--blue)"/>
+  <text x="72" y="275" class="small mono">4 wires</text>
+
+  <text x="42" y="303" class="label">Triadic (k = 3): M&#x00B3; = <tspan class="mono" fill="var(--red)">64&#x00D7;</tspan> micro-terms</text>
+  <rect x="42" y="312" width="352" height="16" rx="3" fill="var(--red)"/>
+  <text x="42" y="346" class="small" fill="var(--red)">Relative triadic-to-unary weight explodes by <tspan class="mono" font-weight="700" fill="var(--red)">16&#x00D7;</tspan> (64 / 4).</text>
+  <text x="42" y="365" class="small">Phase thresholds shift; macro-model predictions fail.</text>
+  <text x="42" y="382" class="small mono">(ARCH&#x0112; cts13a: fixed canonical gain wall for M &#x2265; 2)</text>
+
+  <!-- RIGHT BOTTOM: Arity-Compensated Scaling -->
+  <rect x="450" y="196" width="406" height="196" rx="10" fill="var(--card)" stroke="var(--teal)" stroke-opacity="0.6" stroke-width="1.4"/>
+  <text x="468" y="222" class="panel-title">Arity-Compensated (g<tspan baseline-shift="sub" font-size="10">micro</tspan> = g / 64)</text>
+  <rect x="748" y="205" width="94" height="22" rx="11" fill="var(--teal-bg)"/>
+  <text x="795" y="220" text-anchor="middle" class="badge" fill="var(--teal)">EXACT MATCH</text>
+
+  <!-- Equalized bars -->
+  <text x="468" y="254" class="label">Unary (k = 1): multiply weight by M<tspan baseline-shift="super" font-size="10">3&#x2212;1</tspan> = <tspan class="mono" fill="var(--teal)">16</tspan></text>
+  <rect x="468" y="263" width="160" height="16" rx="3" fill="var(--teal)"/>
+  <text x="638" y="275" class="small mono">(16 &#x00D7; 4) / 64 = 1.0&#x00D7;</text>
+
+  <text x="468" y="303" class="label">Triadic (k = 3): multiply weight by M<tspan baseline-shift="super" font-size="10">3&#x2212;3</tspan> = <tspan class="mono" fill="var(--teal)">1</tspan></text>
+  <rect x="468" y="312" width="160" height="16" rx="3" fill="var(--teal)"/>
+  <text x="638" y="324" class="small mono">(1 &#x00D7; 64) / 64 = 1.0&#x00D7;</text>
+
+  <text x="468" y="346" class="small" fill="var(--teal)">Every interaction order cancels M<tspan baseline-shift="super" font-size="9">d_max</tspan> identically.</text>
+  <text x="468" y="365" class="small">Fiber averages reproduce G<tspan baseline-shift="sub" font-size="9">0</tspan> exactly on nonnegative states.</text>
+  <text x="468" y="382" class="small mono">(ARCH&#x0112; cts13b: g_micro = g / M^d_max, fixed g_L)</text>
+
+  <!-- Scope footer -->
+  <rect x="24" y="404" width="832" height="38" rx="8" fill="var(--soft)" stroke="var(--divider)"/>
+  <text x="40" y="427" class="small"><tspan font-weight="700" fill="var(--ink)">Scope:</tspan> Nonnegative cone (z&#x2265;0, u&#x2265;0). Single-stage native cap m&#x2264;8 holds iff M<tspan baseline-shift="super" font-size="9">d_max&#x2212;k_e</tspan>&#x00B7;m<tspan baseline-shift="sub" font-size="9">e</tspan>&#x2264;8 (here M=4, k=1 gives 16&gt;8 &#x2192; multi-stage lift).</text>
+</svg>

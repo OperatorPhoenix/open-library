@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32-Page A5 Technical Reference — The Project</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --paper: #ffffff; --ink: #1b1e23; --soft: #525b66; --rule: #d8d2c5;
+    --accent: #1b4d5c; --warm: #8c3f19; --code: #eef1f4;
+    --serif: Georgia, "Palatino Linotype", serif;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 13.8px; line-height: 1.48; }
+  body { margin: 0; padding: 14px 10px 44px; }
+  .topbar {
+    max-width: 560px; margin: 0 auto 14px; padding: 8px 12px; background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 6px; font-family: var(--sans); font-size: 11.8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .topbar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topbar button { font-family: var(--sans); font-size: 11.5px; padding: 4px 10px; background: var(--accent); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  .a5-page {
+    max-width: 560px; margin: 0 auto 18px; background: var(--paper); border: 1px solid var(--rule);
+    padding: 24px 24px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .a5-head {
+    display: flex; justify-content: space-between; font-family: var(--sans); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft);
+    border-bottom: 1px solid var(--rule); padding-bottom: 5px; margin-bottom: 12px;
+  }
+  .a5-head .pg { color: var(--accent); font-weight: 700; }
+  h1 { font-size: 19px; line-height: 1.22; margin: 6px 0 8px; }
+  h2 { font-size: 15px; line-height: 1.25; color: var(--accent); margin: 0 0 8px; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 9px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .pill { display: inline-block; font-family: var(--sans); font-size: 10px; font-weight: 700; text-transform: uppercase; background: #dcecf0; color: #123c49; padding: 2px 7px; border-radius: 3px; margin-bottom: 6px; }
+  .eq { background: #f4f1ea; border-left: 3px solid var(--accent); padding: 7px 10px; margin: 8px 0; font-family: var(--mono); font-size: 11px; line-height: 1.45; overflow-x: auto; }
+  .note { background: #fbf8f1; border: 1px solid #dfd3ba; border-left: 3px solid var(--accent); padding: 8px 10px; margin: 8px 0; font-size: 12px; font-family: var(--sans); }
+  .warn { background: #fdf5ef; border: 1px solid #e6cdb9; border-left: 3px solid var(--warm); padding: 7px 10px; margin: 8px 0; font-size: 12px; font-family: var(--sans); }
+  code { font-family: var(--mono); font-size: 11px; background: var(--code); padding: 1px 3px; border-radius: 2px; word-break: break-word; }
+  .fqn { font-family: var(--mono); font-size: 10px; color: #2b3f57; background: #eaeef3; padding: 1px 3px; border-radius: 2px; word-break: break-all; }
+  pre { background: #1e242b; color: #eef2f6; padding: 9px 11px; border-radius: 4px; font-family: var(--mono); font-size: 10.4px; line-height: 1.42; overflow-x: auto; white-space: pre-wrap; }
+  .toc-grid { font-family: var(--sans); font-size: 11.2px; }
+  .toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: 2.5px 0; gap: 8px; }
+  .pnum { font-family: var(--mono); color: var(--accent); font-weight: 700; white-space: nowrap; }
+  @page { size: A5 portrait; margin: 10mm 11mm; }
+  @media print {
+    html { background: #fff; font-size: 9pt; }
+    body { padding: 0; }
+    .topbar { display: none; }
+    .a5-page { max-width: none; margin: 0; padding: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; }
+    .a5-page:last-of-type { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="A5 Technical Reference Navigation">
+  <div><strong>32-Page A5 Technical Reference</strong> · <a href="executive_survey_8page.html">8p Survey</a> · <a href="field_cards_complete_deck.html">Field Cards</a></div>
+  <button type="button" onclick="window.print()">Print A5 PDF</button>
+</nav>
+<section class="a5-page" id="a5-p01">
+  <div class="a5-head"><span>Part I · Orientation & Scope</span><span class="pg">p. 01 / 32</span></div>
+  <h1>Technical Reference: Exact Equations, Boundaries & Executable Certifiers</h1>
+  <span class="pill">Mobile-First A5 Edition · 148 × 210 mm · Release Target: Jan 1, 2027</span>
+<p>Pocket engineering reference for understanding how physical, biological, hardware, and social systems self-organize and fracture (<code>ARCHĒ</code> &amp; <code>THEIA</code>), how neural networks and numerical programs are audited directly from raw weights (<code>residual → 0</code>, <code>ATLAS</code>), how developmental physics contracts operate on open zero-proprietary worlds (<code>PHYSIS</code>), how coupled-agent epistemics are structured (<code>RELIC</code>), and how emergent localized packets confront conservation obstructions (<code>GENESIS</code>).</p>
+<div class="note"><strong>Four Verification Guarantees:</strong> (1) Every primary Lean 4 declaration cited here is compiled with <code>0 sorry</code> under the three standard axioms; (2) positive claims always state explicit hypotheses and failure boundaries; (3) pure Lean definitions and lemmas are distinguished cleanly from independently demonstrated Python runtime capabilities; (4) zero external CDNs or network calls are required.</div>
+<h2>How All 32 Pages Are Organized</h2>
+<p>Every single page <strong>01 through 32</strong> is fully rendered below with equations, compiled primary declarations, scope boundaries, and offline verification commands across all <strong>Six Peer Pillars (I–VI)</strong> and 19 Day-1 repositories under <code>github.com/OperatorPhoenix</code> (<code>pip install theia-dynamics physis-dynamics relic-lenses geodesic</code>; <code>import theia_dynamics as theia</code>, <code>import physis_dynamics as physis</code>).</p>
+</section>
+<section class="a5-page" id="a5-p02">
+  <div class="a5-head"><span>Part I · Complete 32-Page Index</span><span class="pg">p. 02 / 32</span></div>
+  <h2>32-Page A5 Technical Reference Map</h2>
+  <div class="toc-grid">
+<div class="toc-row"><span><strong>Part I — Orientation &amp; Index</strong></span><span class="pnum">pp. 01–02</span></div>
+<div class="toc-row"><span><strong>Part II — Pillar I: ARCHĒ (Saturating Hypergraph Law)</strong></span><span class="pnum">pp. 03–08</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Core Update &amp; Target vs. Multi-Tick Confinement</span><span class="pnum">03</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Smooth τ=0 vs. τ&gt;0 Saddle-Node Rim &amp; Deadzone Tails</span><span class="pnum">04</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Eigenvalue Crossing vs. Hopf, Excitable Rings &amp; TDMA</span><span class="pnum">05</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Single-Shunt Pruning (m=6/8) vs. Two-Phase Sleep (m=7)</span><span class="pnum">06</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Quorum Latency T=2L−1 &amp; Uniform-Family Minsky Compiler</span><span class="pnum">07</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;4-Level Quotient Hierarchy &amp; Sync vs. Async BFT</span><span class="pnum">08</span></div>
+<div class="toc-row"><span><strong>Part III — Pillar II: THEIA (Systems, Hardware, Bio, Algos)</strong></span><span class="pnum">pp. 09–15</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Non-Invasive Readout, Divisive Closure &amp; Tomography</span><span class="pnum">09</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Kirchhoff Crossbars (Idealized G_off=0), Landauer &amp; Pelgrom</span><span class="pnum">10</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Cryo-QEC (d=3,5), ECC (TMR/Hamming/C_5/LDPC) &amp; CS</span><span class="pnum">11</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Clockless QDI Silicon, ROBDD/CEGAR &amp; DONE∧¬BUSY</span><span class="pnum">12</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Biophysics: Mass-Action QSS, Recurrence Classes &amp; N=11</span><span class="pnum">13</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Classical Algorithms, Pearl do(X) &amp; Exact Oracles</span><span class="pnum">14</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Community Behavioral Veil &amp; Constitutional Swarms</span><span class="pnum">15</span></div>
+<div class="toc-row"><span><strong>Part IV — Pillar III: ATLAS (White-Box, Optim, Numerics, Math)</strong></span><span class="pnum">pp. 16–24</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;From-Weights Attention Recovery &amp; SwiGLU Cubic/Diffs</span><span class="pnum">16–17</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;RDT Pullbacks, Sharp Flip Radius &amp; Algebraic E₈ Atlas</span><span class="pnum">18–19</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;3-Level Doob RL, Condorcet DPO (8/225, 1/18) &amp; DeltaNet</span><span class="pnum">20–21</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Verification Kernel, Binary32 Galois DBMs, Clearing &amp; Math</span><span class="pnum">22–24</span></div>
+<div class="toc-row"><span><strong>Part V — Pillars IV (PHYSIS), V (RELIC) &amp; VI (GENESIS)</strong></span><span class="pnum">pp. 25–29</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;PHYSIS (physis-dynamics) D1–D6, 3-Prop Weber &amp; PL1–PL7</span><span class="pnum">25–26</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;RELIC (relic-lenses) Cutsets, HvR &amp; 3-Layer Firewall</span><span class="pnum">27–28</span></div>
+<div class="toc-row"><span>&nbsp;&nbsp;Pillar VI GENESIS: Packets, 2D/Rails &amp; Obstructions</span><span class="pnum">29</span></div>
+<div class="toc-row"><span><strong>Part VI — Applicability Receipts, CLI &amp; Open Frontiers</strong></span><span class="pnum">pp. 30–32</span></div>
+</div>
+</section>
+<section class="a5-page" id="a5-p03">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 03 / 32</span></div>
+  <h2>Core Divisive Update & Exact Confinement Hypotheses</h2>
+  <p>On a finite hypergraph with node states <code>z_i ∈ [-1, 1]</code>, leak <code>g_L &gt; 0</code>, gain <code>g &gt; 0</code>, dimensionless <code>g</code>-normalized shunt <code>d_i^0 ≥ 0</code> (physical conductance <code>D_i^0 = g d_i^0</code>), polarities <code>s_e ∈ {-1, 0, +1}</code>, deadzone <code>τ ≥ 0</code>, and relaxation rate <code>r_i ∈ (0, 1]</code>:</p>
+<div class="eq">F_i(z) = shrink_τ( (g Σ_e s_e m_e ∏_{j∈e} z_j) / (g_L + g d_i^0 + g Σ_e m_e ∏_{j∈e} |z_j|) )<br>z_i(t+1) = (1 − r_i) z_i(t) + r_i F_i(z(t))</div>
+<p><strong>Exact Confinement Separation:</strong></p>
+<ul>
+<li><strong>Instantaneous Target Bound:</strong> <span class="fqn">Arche.Core.ol1Step_abs_lt_one</span> proves strictly <code>|F_i(z)| &lt; 1</code> whenever <code>g_L &gt; 0</code>, <code>d_i^0 ≥ 0</code> (absorbed into effective leak <code>g_L' = g_L + g d_i^0</code> in <code>Arche.Core.ol1Target</code>), and <code>τ ≥ 0</code>.</li>
+<li><strong>Relaxed Multi-Tick Trajectory Confinement:</strong> Staying inside <code>|z_i(t)| ≤ 1</code> for all <code>t ≥ 0</code> requires the explicit additional hypotheses <code>r_i ∈ (0, 1]</code> (convex combination) and <code>|z_i(0)| ≤ 1</code>.</li>
+</ul>
+<div class="warn"><strong>Counterexample if r_i &gt; 1:</strong> Over-relaxation breaks convexity and can exit <code>[-1, 1]</code> even when <code>|F_i(z)| &lt; 1</code> holds at every step.</div>
+<p>Canonical constants: <code>g = 11/32</code>, <code>g_L = 1/2</code>, <code>g_L / g = 16/11</code>, <code>τ = 2^-20</code>.</p>
+</section>
+<section class="a5-page" id="a5-p04">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 04 / 32</span></div>
+  <h2>Saddle-Node Rim (τ=0 vs τ>0) & Fractional Deadzone Tails</h2>
+  <p>For a quadratic self-latch of multiplicity <code>m_s</code> under dimensionless effective load <code>c = g_L / g + d^0 = (g_L + D^0) / g</code>:</p>
+<div class="eq">Smooth limit (τ = 0): c*(m_s, 0) = m_s / 4  (d_crit^0 = 6/11, D_crit^0 = 3/16 at m_s = 8)<br>Thresholded (τ &gt; 0):  c*(m_s, τ) &lt; m_s / 4  (strictly lower, rate-invariant)</div>
+<ul>
+<li><strong>Positive-τ Phase Diagram:</strong> <span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts01a_positive_tau_multirate_saddle_node_phase_diagram</span> proves the exact downward shift of the saddle-node rim for every <code>τ &gt; 0</code> across all <code>r ∈ (0, 1]</code>.</li>
+<li><strong>Single-Rate vs. Fractional-Rate Extinction:</strong> Above <code>c*</code>, <code>r = 1</code> hits exact <code>0</code> in finite steps, whereas every <code>0 &lt; r &lt; 1</code> remains strictly positive at all finite times and decays geometrically as <code>(1 − r)^d</code> inside the deadzone: <span class="fqn">Arche.Phase.CTS06_09_DeadzoneAndMinsky.cts06_fractional_rate_positive_floor_and_finite_time_geometric_tail</span>.</li>
+</ul>
+<div class="warn"><strong>Precision Boundary:</strong> Never quote <code>6/11</code> as the exact critical shunt for <code>τ = 2^-20 &gt; 0</code> without flagging it as the smooth <code>τ = 0</code> limit.</div>
+</section>
+<section class="a5-page" id="a5-p05">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 05 / 32</span></div>
+  <h2>Linear Eigenvalue Crossing, Excitable Bistability & TDMA</h2>
+  <p>Chiral 3-phase rings display two sharply distinct oscillatory regimes depending on whether <code>τ = 0</code> or <code>τ &gt; 0</code>:</p>
+<ul>
+<li><strong>Smooth Limit (<code>τ = 0</code>):</strong> Linearization around the origin yields a complex conjugate eigenvalue pair crossing <code>|λ| &gt; 1</code>. Note: linear eigenvalue modulus crossing proves linear instability of the origin and is distinct from proving a full nonlinear Hopf limit-cycle bifurcation globally.</li>
+<li><strong>Thresholded Excitable Bistability (<code>τ &gt; 0</code>):</strong> Because <code>shrink_τ</code> annihilates sub-threshold perturbations around <code>0</code>, the origin becomes locally absorbing while finite-amplitude chiral limit cycles coexist: <span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts02_positive_tau_excitable_ring_bistability</span>.</li>
+<li><strong>TDMA Symmetry Obstruction:</strong> Identical clones initialized symmetrically remain permanently locked in phase; breaking symmetry yields 1-tick TDMA convergence: <span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts04a_tdma_symmetry_obstruction_vs_broken_symmetry_convergence</span>.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p06">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 06 / 32</span></div>
+  <h2>Sleep Consolidation: Single-Shunt (m=6/8) vs Two-Phase (m=7)</h2>
+  <p>Offline maintenance separates fragile traces from consolidated deep cores through two strictly distinct multiplicity regimes:</p>
+<div class="eq">Unequal multiplicities (m = 6 vs m = 8): dimensionless d_sleep^0 = 1/4 ∈ (1/22, 6/11) (D_sleep^0 = 11/128) prunes m=6, preserves m=8.<br>Equal multiplicity (m = 7, revisable deep core): single uniform shunt is IMPOSSIBLE.</div>
+<ul>
+<li><strong>Single-Shunt Pruning Window:</strong> <span class="fqn">Arche.Calculus.CausalEmergenceAndReadout.theia_canonicalConstants_cooperativeConsolidation_and_sleepPruning</span> certifies the 12× rational window separating <code>m = 6</code> surface traces from <code>m = 8</code> deep cores via one uniform dimensionless shunt <code>d_sleep^0 = 1/4</code> (Lean local <code>Dsleep := 1/4</code> inside <code>g_L + g · Dsleep</code>).</li>
+<li><strong>Mandatory Two-Phase Quadrature Impossibility:</strong> <span class="fqn">Arche.Calculus.CausalEmergenceAndReadout.theia_singlePhaseSleep_consolidationPruning_impossibility</span> proves that when surface and deep cores share equal template multiplicity (<code>m = 7</code>) and deep cores must remain revisable, single-phase shunting fails and two-phase orthogonal quadrature sleep is required.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p07">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 07 / 32</span></div>
+  <h2>Quorum Latency (T = 2L − 1) & Uniform Minsky Compilation</h2>
+  <p>Scaling consensus and computation in bounded-arity positive-cone hypergraphs exposes two exact structural laws:</p>
+<div class="eq">Ternary quorum tree (K voters): merge depth L = ⌈log_3 K⌉, synchronous latency T = 2L − 1 ticks.</div>
+<ul>
+<li><strong>One-Hop Ceiling &amp; Gain-Restored Latency:</strong> <span class="fqn">Arche.Phase.CTS01_05_PhaseAndQuorum.cts03a_universal_one_hop_quorum_margin_ceiling</span> bounds single-hop quorum margins; <span class="fqn">Arche.Phase.CTS10_12_CubicQuotientLatency.cts12_unrestored_cubic_decay_vs_all_depth_2L_minus_1_gain_restored_quorum_tree_margin</span> contrasts un-restored cubic attenuation with gain-restored trees achieving uniform margins at exact latency <code>2L − 1</code>.</li>
+<li><strong>Fixed-N vs. Uniform-Family Universality:</strong> Any fixed-<code>N</code> finite-margin hypergraph is a finite-capacity automaton. Turing universality holds strictly for the uniform extensible family as counter capacity scales: <span class="fqn">Arche.Phase.CTS06_09_DeadzoneAndMinsky.cts09_end_to_end_physical_positive_cone_arity2_minsky_hypergraph_compiler</span>.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p08">
+  <div class="a5-head"><span>Part II · Pillar I (ARCHĒ)</span><span class="pg">p. 08 / 32</span></div>
+  <h2>Four-Level Quotient Hierarchy & Sync vs. Async BFT</h2>
+  <p><strong>Four-Level Quotient Hierarchy:</strong></p>
+<ol>
+<li><em>Equitable wiring:</em> Exact on synchronized states (<span class="fqn">Arche.Calculus.CausalEmergenceAndReadout.theia_equitableQuotient_stepSemiconjugacy</span>); off-diagonal decoupled fibers stay split (<span class="fqn">Arche.Phase.CTS06_09_DeadzoneAndMinsky.cts08b_equitable_quotient_off_diagonal_permanent_split_and_mean_noncommutation</span>).</li>
+<li><em>Shared wiring:</em> Contracts transverse fiber differences (<span class="fqn">Arche.Phase.CTS06_09_DeadzoneAndMinsky.cts08a_shared_wiring_off_diagonal_fiber_contraction_and_macro_projection</span>), yet leader-latch bundles break arbitrary-state quotients (<span class="fqn">Arche.Phase.CTS10_12_CubicQuotientLatency.cts11a_shared_wiring_leader_latch_breaks_behavioral_quotient_at_all_rates</span>).</li>
+<li><em>Fixed-gain wall &amp; arity-compensated nonnegative-cone lift:</em> Canonical fixed gain admits no all-state fiber quotient for <code>M ≥ 2</code> (<span class="fqn">Arche.Phase.CTS13_14_ArityAndAsyncBFT.cts13a_canonical_fixed_gain_all_state_fiber_quotient_impossibility_vs_noncanonical_escape</span>); preserving unscaled macro <code>G_0</code> on the nonnegative cone (<code>z_A0 ≥ 0, u_0 ≥ 0, s_e ≠ -1</code>) uses rescaled micro-gain <code>g / M^d_max</code> (fixed <code>g_L</code>) and fits native <code>m ≤ 8</code> iff <code>M^(d_max − k_e) m_e ≤ 8</code> (<span class="fqn">Arche.Phase.CTS13_14_ArityAndAsyncBFT.cts13b_arity_compensated_tensor_lift_preserves_unscaled_macro_and_native_budget_iff</span>).</li>
+</ol>
+<p><strong>Byzantine Consensus:</strong> <span class="fqn">Arche.Phase.CTS06_09_DeadzoneAndMinsky.cts07_single_graph_bft_quorum_convergence_forgery_wall_and_3f1_abstention_dichotomy</span> proves the <code>3f+1</code> abstention collapse; <span class="fqn">Arche.Phase.CTS13_14_ArityAndAsyncBFT.cts14a_synchronous_balanced_tree_simultaneous_quorum_vs_async_relay_temporal_skew_forgery</span> separates sync simultaneous-quorum safety from async rotating-active temporal-skew forgery; <span class="fqn">Arche.Phase.CTS13_14_ArityAndAsyncBFT.cts14b_composed_arbitrary_f_native_arity3_mult8_async_bft_relay_commit_machine</span> closes single-epoch fixed-support native-arity commit for arbitrary <code>f</code>.</p>
+</section>
+<section class="a5-page" id="a5-p09">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 09 / 32</span></div>
+  <h2>Non-Invasive Readout, Divisive Closure & Tomography</h2>
+  <p><code>theia-dynamics</code> (<code>import theia_dynamics as theia</code>) provides exact algebraic observation and blind network reconstruction:</p>
+<ul>
+<li><strong>Readout vs. Causal Actionability:</strong> <span class="fqn">Theia.Steering.Part06.r26_actionability_iff_downstream_shunt_leverage</span> proves that passive readout fidelity does not entail causal control; actionability holds if and only if downstream shunt leverage is non-zero.</li>
+<li><strong>Divisive Fan Closure:</strong> <span class="fqn">Arche.Calculus.CausalEmergenceAndReadout.theia_divisiveFanClosure_and_exactCohortRemovalIdentity</span> gives the exact rational cohort-removal identity for divisive fan-in circuits.</li>
+<li><strong>Four-Mode Sylvester / Jacobi Tomography:</strong> <span class="fqn">Theia.Bridges.Arche.TomographyAndImpedance.ftm03_sylvester_determinant_tomography_and_jacobi_complementary_minor</span> recovers hidden conductances from boundary minors, bounded by the passive scaling gauge wall <span class="fqn">Theia.Steering.Part08.r35_constant_output_level_passive_scaling_gauge_wall</span>.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p10">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 10 / 32</span></div>
+  <h2>Kirchhoff Crossbars (Idealized G_off=0), Landauer & Pelgrom</h2>
+  <div class="eq">V_i = (Σ_e G_e V_e) / (G_L + G_i^0 + Σ_e G_e)  ↔  positive-cone ARCHĒ target</div>
+<ul>
+<li><strong>Passive Kirchhoff Equivalence:</strong> <span class="fqn">Theia.Steering.Part09.r36_passive_kirchhoff_divider_exact_ol1Target_equivalence</span> establishes an exact algebraic isomorphism between resistive divider networks and the positive-cone divisive target.</li>
+<li><strong>Landauer Active Erasure Heat:</strong> <span class="fqn">Theia.Steering.Part11.r45_active_shunt_bit_erasure_strictly_positive_kirchhoff_joule_heat</span> and <span class="fqn">Theia.Steering.Part16.r65_active_ratchet_transition_universal_kirchhoff_joule_heat_lower_bound</span> prove strictly positive Joule dissipation during active bit erasure and ratchet transitions.</li>
+<li><strong>Pelgrom Self-Calibration:</strong> <span class="fqn">Theia.Steering.Part21.r80_autonomous_shunt_trim_calibrator_monotone_gain_equalization_on_hypergraph</span> equalizes analog mismatch monotonically via shunt trimming.</li>
+</ul>
+<div class="warn"><strong>4-Level Hardware Scoping:</strong> All <code>0.0 W</code> dark-standby results apply strictly to the idealized mathematical circuit model with zero off-conductance (<code>G_off = 0</code>). Physical CMOS leakage, switching heat, and cryo-cooler power are never claimed to be zero, and no silicon bench measurement is claimed.</div>
+</section>
+<section class="a5-page" id="a5-p11">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 11 / 32</span></div>
+  <h2>Cryogenic QEC, Error-Correcting Codes & Compressed Sensing</h2>
+  <ul>
+<li><strong>Quiescent Cryogenic QEC Model:</strong> <span class="fqn">Theia.Steering.Part21.r82_clean_syndrome_zero_cluster_growth_and_zero_cryo_watts_on_hypergraph</span> proves zero cluster growth and zero quiescent syndrome dissipation in the idealized <code>G_off = 0</code> hypergraph decoder when all syndromes are clean (with distance-3 Pauli decoding in <code>Theia.Steering.Part17</code>).</li>
+<li><strong>TMR, Hamming &amp; LDPC:</strong> <span class="fqn">Theia.Steering.Part08.r33_multibit_tmr_bank_simultaneous_single_replica_fault_isolation</span> (TMR), <span class="fqn">Theia.Steering.Part11.r44_clean_codeword_zero_flip_disturbance_on_hypergraph</span> (Hamming <code>[7,4,3]</code>), and <span class="fqn">Theia.Steering.Part16.r64_dual_rail_positive_cone_conditional_bitflipper_hold_and_invert</span> (LDPC conditional bit-flip).</li>
+<li><strong>Zero-Error Capacity &amp; Compressed Sensing:</strong> <span class="fqn">Theia.Steering.Part15.r63_confusable_codewords_ambiguous_output_tie_converse_on_hypergraph</span> (pentagon <code>C_5</code> confusability converse) and <span class="fqn">Theia.Steering.Part16.r67_coherent_collinearity_one_sparse_nonnegative_ambiguity_wall</span> (<code>AG(2,3)</code> 2-sparse recovery vs. collinear ambiguity wall).</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p12">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 12 / 32</span></div>
+  <h2>Clockless QDI Silicon, ROBDD/CEGAR & Coprocessor Handover</h2>
+  <p><code>theia-silicon</code> compiles bounded deterministic finite-state specifications into clockless dual-rail positive-cone networks:</p>
+<ul>
+<li><strong>Dual-Rail Primitives:</strong> <span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_01_dual_rail_shannon_mux_selects_active_rail_with_zero_bleed</span> (zero-bleed Shannon mux) and <span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_02_quadratic_fanout_repeater_preserves_latch_and_propagates_without_read_disturb</span> (read-disturb-free fanout).</li>
+<li><strong>Verified Bisimulation &amp; CEGAR Refusal:</strong> <span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_05_forward_bisimulation_quotient_preserves_observable_trace</span> certifies trace-preserving quotient merges, while <span class="fqn">TheiaSilicon.ProgramCompilerLaws.PC_06_cegar_leaking_witness_forbids_sound_quotient_merge</span> blocks any unsound merge on a leaking witness.</li>
+<li><strong>Coprocessor Handover:</strong> <span class="fqn">TheiaSilicon.SymbolicAndHybridLifterLaws.SHL_05_positive_cone_coprocessor_done_handover_commits_result_vs_stuck_busy_quench</span> separates valid <code>DONE∧¬BUSY</code> commits from stuck-<code>BUSY</code> quench.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p13">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 13 / 32</span></div>
+  <h2>Biophysics: Mass-Action QSS, Recurrence Classes & N=11 Scope</h2>
+  <p><code>theia-biophysics</code> unifies chemical reaction networks, ecological switches, and pre-genetic replication models while strictly separating distinct recurrence classes:</p>
+<ul>
+<li><strong>Exact Mass-Action QSS Isomorphism:</strong> <span class="fqn">Theia.Steering.Part05.r23_positive_cone_ol1_exact_mass_action_qss_equivalence</span> and <span class="fqn">Theia.Steering.Part05.r23_crn_species_and_reaction_count_exact_linear_bound</span> compile positive-cone hypergraphs linearly into mass-action CRNs at deterministic quasi-steady state (not stochastic low-copy Gillespie kinetics).</li>
+<li><strong>Three Distinct Mathematical Dynamics:</strong> Unnormalized monomial dynamics, hard-clipped recurrences, and canonical divisive <code>ARCHĒ</code> dynamics are never conflated; transfer between them requires explicit hypotheses and is tested against planted counterexamples.</li>
+<li><strong>Pre-Genetic Conformer Scope (<code>N = 11</code> Point Extent):</strong> Pre-genetic replication, helicase cold denaturation, and exit-tunnel shielding theorems apply strictly to their explicit mathematical equations. The finite <code>ℤ/11ℤ</code> degree-8 conformer coverage comparison (<code>154/165</code> vs. <code>165/165</code>) is strictly a <strong><code>point</code>-extent result at <code>N = 11</code></strong>, never generalized to arbitrary <code>N</code> without proof.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p14">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 14 / 32</span></div>
+  <h2>Classical Algorithms, Pearl do(X) Clamping & Exact Oracles</h2>
+  <p><code>theia-algorithms</code> packages constructive positive-cone realizations alongside independent exact Python reference oracles (Edmonds–Karp max-flow, BFS/Bellman–Ford shortest paths, Horn-SAT worklist, DP Viterbi, Gale–Shapley, and DAG <code>do(X)</code> evaluators):</p>
+<ul>
+<li><strong>Stable Matching Fixed Points:</strong> <span class="fqn">Theia.Steering.Part13.r55_dominating_inhibition_fixed_point_iff_complete_gale_shapley_stable_matching</span> characterizes complete Gale–Shapley matchings via dominating inhibition fixed points.</li>
+<li><strong>Completion Barriers &amp; Causal Clamping:</strong> <span class="fqn">Theia.Steering.Part12.r48_ca_ring_completion_barrier_blocks_unready_cell</span> enforces delay-insensitive completion; Pearl-style <code>do(X)</code> clamping separates interventional from observational flows on acyclic graphs (explicitly refusing cyclic causal graphs).</li>
+<li><strong>Complexity Scope:</strong> Definite Horn-SAT compiles cleanly; NP-complete 3-SAT is never claimed to reduce in polynomial hardware size.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p15">
+  <div class="a5-head"><span>Part III · Pillar II (THEIA)</span><span class="pg">p. 15 / 32</span></div>
+  <h2>Zero-Text Community Behavioral Veil & Swarm Governance</h2>
+  <p><code>theia-communities</code> and <code>theia-swarms</code> monitor structural strain and covert misalignment using interaction topology alone—without reading private message text:</p>
+<ul>
+<li><strong>Post-Crisis Rupture &amp; Knowledge Commons:</strong> <span class="fqn">TheiaCommunities.CommunityVeilWave2PostCrisisLaws.r96_calm_pooling_vs_second_shock_hypergraph_rupture_bifurcation</span> separates calm pooling from second-shock rupture; <span class="fqn">TheiaCommunities.CommunityVeilWave10KnowledgeCommonsLaws.w10_c2q_to_a2q_gatekeeping_ratio_monotonic_retention_bound</span> bounds newcomer retention under gatekeeping ratios.</li>
+<li><strong>Constitutional Swarm Oversight:</strong> <span class="fqn">TheiaSwarms.Wave12SwarmOversight.sw_covert_side_task_cone_drains_safety_headroom_while_pooling_main_streetlight</span> detects covert headroom drain; <span class="fqn">TheiaSwarms.Wave17ConstitutionalGovernor.cg_clean_leaf_zero_wait_exemption_and_throughput_advantage</span> preserves zero-wait throughput for verified clean leaves; <span class="fqn">Theia.Steering.Part12.r50_all_time_async_trajectory_noninterference_under_high_surges</span> proves all-time async trajectory non-interference.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p16">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 16 / 32</span></div>
+  <h2>Exact From-Weights Transformer Attention Forensics</h2>
+  <p><code>atlas-whitebox</code> recomputes transformer behavior directly from raw weight matrices (<code>residual → 0</code>) with zero live hooks, activation patching, or learned SAE/transcoder surrogates:</p>
+<div class="eq">Fixed-Value Aggregate Write ⟺ Contrast-Independent Attention Kernel</div>
+<ul>
+<li><strong>Exact Aggregate Kernel Characterization:</strong> <span class="fqn">AtlasWhitebox.Attention.AggregateAttentionWrite.fixed_value_aggregate_iff</span> and <span class="fqn">AtlasWhitebox.Attention.AggregateAttentionWrite.aggregate_kernel_iff_contrast_independent</span> establish exact algebraic equivalence between fixed-value aggregate writes and contrast independence.</li>
+<li><strong>Verification Discipline:</strong> Every reader is validated against planted ground truth before trusting production weights; external probe tools may guide exploration but never replace exact residual closure.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p17">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 17 / 32</span></div>
+  <h2>SwiGLU Cubic Identifiability, 4-Channel Diff & Zero-Ghost Editing</h2>
+  <p>For SwiGLU blocks <code>W_o (SiLU(W_g x) ⊙ (W_u x))</code>, expanding the nonlinear kernel exposes exact weight-level invariants and surgical edit guarantees:</p>
+<ul>
+<li><strong>Gauge-Invariant Cubic Form:</strong> <span class="fqn">AtlasWhitebox.SwiGLU.SwiGLUCubicTensorIdentifiability.swigluCubicForm_gauge_invariant</span> proves permutation/scaling gauge invariance of the extracted cubic tensor.</li>
+<li><strong>Post-Training Four-Channel Diff:</strong> <span class="fqn">AtlasWhitebox.Editing.PostTrainingSwiGLUDiffDecomposition.swiglu_nonlinear_four_channel_diff</span> decomposes weight updates into four exact algebraic channels with zero surrogate error.</li>
+<li><strong>Zero-Ghost Merging:</strong> <span class="fqn">AtlasWhitebox.Editing.ZeroInterferenceSwiGLUMerging.prune_and_graft_base_drift_eq_pruned_tail</span> bounds base-behavior drift exactly by the pruned tail under disjoint slot support.</li>
+</ul>
+<div class="warn"><strong>Measured Scope:</strong> Planted oblique LoRA achieves <code>1.000</code> diagonal recovery; dense pretrained models exhibit partial cubic diagonal shares (<code>0.44–0.55</code>).</div>
+</section>
+<section class="a5-page" id="a5-p18">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 18 / 32</span></div>
+  <h2>Resultant Decision Topology (RDT) & Sharp Flip Radius</h2>
+  <p>Resultant Decision Topology pulls downstream decision partitions backward through exact algebraic layer maps:</p>
+<div class="eq">(g ∘ f)* D = f*(g* D)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;Relative fan flip radius r* = (Σ f_i) / (Σ |f_i|) ∈ (0, 1]</div>
+<ul>
+<li><strong>Compositional Pullback Law:</strong> <span class="fqn">AlgebraicInference.Foundations.DecisionNerveCore.pullbackDecision_comp</span> proves exact functorial composition of decision nerve pullbacks across arbitrary layer chains.</li>
+<li><strong>Normalized Readout Relative Fan Flip Radius:</strong> <span class="fqn">AtlasWhitebox.DecisionContracts.NormalizedReadoutFlipRadius.equal_bias_normalized_readout_sharp_flip_iff_any_radius</span> and <span class="fqn">AtlasWhitebox.DecisionContracts.ReadoutConvexity.margin_normVec_eq_normalizedReadBall</span> certify the exact dimensionless componentwise relative pre-normalization fan-perturbation radius (not Euclidean ℓ_2).</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p19">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 19 / 32</span></div>
+  <h2>Algebraic E₈ Lattice, Padé Atlas & Scaling-Safe Dispatch</h2>
+  <p><code>algebraic-inference</code> compiles local neural decision regions into certified algebraic charts with zero silent rounding failure:</p>
+<ul>
+<li><strong>Scaling-Safe Norm Enclosures:</strong> Using exact IEEE-754 <code>frexp</code>/<code>ldexp</code> exponent factoring prevents catastrophic underflow/overflow down to <code>2^-600</code> and up to <code>10^200</code> before evaluating chart transport margins.</li>
+<li><strong>Real &amp; Float Host Transport:</strong> <span class="fqn">AlgebraicInference.Runtime.FusedWholeModelAtlasRuntime.rounded_chart_transport_margin_certifies_both_real_and_float_host</span> certifies winner invariance simultaneously on real and rounded float hosts.</li>
+<li><strong>Three-Tier Zero-Silent-Error Dispatch:</strong> <span class="fqn">AlgebraicInference.Runtime.FusedWholeModelAtlasRuntime.three_tier_fused_dispatch_zero_silent_error</span> and <span class="fqn">AlgebraicInference.Runtime.AlgebraicE8LatticeWavePadeParityAtlas.algebraic_gpt2_end_to_end_winner_certification</span> escalate any uncertain region cleanly to exact fallback (<code>OUT_OF_ATLAS</code>) rather than silently misclassifying.</li>
+</ul>
+<div class="warn"><strong>Scope Limit:</strong> Local directional affine tubes close <code>24–30</code> layers; uniform whole-domain boxes still expand on deep rectified networks.</div>
+</section>
+<section class="a5-page" id="a5-p20">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 20 / 32</span></div>
+  <h2>Three-Level Doob Martingale RL Attribution & Exact Dyadics</h2>
+  <p><code>sequence-optim</code> separates three mathematically distinct attribution identities that are frequently conflated:</p>
+<div class="eq">Var(X_T) = Var(M_0) + Σ_{t=1}^T E[(M_t − M_{t−1})^2],&nbsp;&nbsp;M_t = E[X_T | F_t]</div>
+<ol>
+<li><em>Finite-population algebraic identity:</em> Weighted discrete Pythagorean identity holding deterministically on any finite batch.</li>
+<li><em>Centered probabilistic variance:</em> <span class="fqn">SequenceOptim.Training.CertifiedTraitSelectionDynamics.probabilistic_centered_variance_pythagorean</span>.</li>
+<li><em>Filtrated Doob martingale variance:</em> <span class="fqn">SequenceOptim.Training.CertifiedTraitSelectionDynamics.doob_filtration_martingale_variance_decomposition</span>, paired with exact misalignment rate <span class="fqn">SequenceOptim.Training.CertifiedTraitSelectionDynamics.neg_s_total_misalignment_rate_exact</span>.</li>
+</ol>
+<p>Runtime auditors use exact dyadic <code>Fraction</code> arithmetic (zero <code>1e-12</code> tolerance masking) and refuse non-martingale trajectories cleanly.</p>
+</section>
+<section class="a5-page" id="a5-p21">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 21 / 32</span></div>
+  <h2>Condorcet DPO Floors (8/225 & 1/18), DeltaNet & Muon Gauge</h2>
+  <p>Scalar preference alignment models (Bradley–Terry / DPO) face provable non-zero lower bounds on the same unaveraged unit-weighted 3-edge directed-cycle KL sum <code>Σ D_KL(2/3 ‖ σ(β d_0(r)(e)))</code>:</p>
+<div class="eq">Two-Sided Holonomy Floor: ≥ 8/225&nbsp;&nbsp;|&nbsp;&nbsp;One-Sided Non-Positive Edge Floor: ≥ 1/18 (1.5625× tighter)</div>
+<ul>
+<li><strong>Dual Condorcet Floors:</strong> <span class="fqn">SequenceOptim.Training.KLSoftmaxDuality.rps_uniform_pinsker_floor_exact</span> (<code>8/225</code> via gap <code>2/15</code>) and <span class="fqn">SequenceOptim.Training.KLSoftmaxDuality.rps_directed_cycle_pinsker_floor_one_eighteenth</span> (<code>1/18</code> via gap <code>1/6</code>; exact KL infimum at <code>d_0(r)=0</code> is <code>≈ 0.1699</code>).</li>
+<li><strong>Sequence Memory &amp; Optimizer Geometry:</strong> Bounded-write DeltaNet associative recall (<span class="fqn">SequenceOptim.Emergence.DeltaNetActionSuffix.BoundedWrite</span>) and Muon spectral-norm operator gauge (<span class="fqn">SequenceOptim.Training.MuonSpectralNormGauge.IsOpNormLe</span>).</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p22">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 22 / 32</span></div>
+  <h2>Verification Kernel & Exact IEEE-754 Binary32 Galois DBMs</h2>
+  <p><code>verification-kernel</code> and <code>exact-numerics</code> provide the portable Layer-0 proof and floating-point sound-abstract-domain floor:</p>
+<ul>
+<li><strong>Portable Kernel Guarantees:</strong> <span class="fqn">VerificationKernel.Mechanics.Recovered.NormalizedReadBall.sub_chart</span>, <span class="fqn">VerificationKernel.Mechanics.Recovered.lower_envelope_le_certificate</span>, and <span class="fqn">VerificationKernel.Foundations.Numerics.FloatCancellationFlipLaw.higham_lemma_3_1</span> (exact Higham Lemma 3.1 cancellation floor).</li>
+<li><strong>Binary32 Galois Abstract Domain:</strong> <span class="fqn">ExactNumerics.DBM.Binary32MonotoneAbstractDomain.b32_galoisConnection</span> proves a sound monotone Galois connection for signed-rank Difference Bound Matrices, and <span class="fqn">ExactNumerics.DBM.Binary32CompleteMonotoneSynthesis.rneParityFlipTransfer</span> captures exact round-to-nearest-even parity flips.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p23">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 23 / 32</span></div>
+  <h2>Discrete Hodge, Eisenberg–Noe Clearing, FX FTAP & Shapley</h2>
+  <p><code>economic-networks</code> replaces fragile floating-point least-squares with exact rational Gauss–Jordan linear algebra and discrete lattice fixed points:</p>
+<ul>
+<li><strong>Weighted Onsager / CRN Hodge:</strong> <span class="fqn">EconomicNetworks.Hodge.ConductanceWeightedCRNHodge.weighted_hodge_pythagorean</span> proves exact orthogonal coboundary-plus-harmonic splitting (recovering exact <code>1/3</code> on ill-conditioned <code>[2^54, 1, -2^54]</code> inputs where float solvers fail).</li>
+<li><strong>Discrete-Cent Clearing:</strong> <span class="fqn">EconomicNetworks.SelfReference.DiscreteLatticeClearingNetworks.galois_nary_real_feasible_iff_lattice_feasible</span> equates real and discrete lattice feasibility.</li>
+<li><strong>Pivotality &amp; Voting Capacity:</strong> <span class="fqn">EconomicNetworks.Hodge.TwoBlocPivotality.exact_shuffle_grid_maximum</span> (<code>3/5</code> <code>(3,3)</code> losing-bloc Shapley pivotality bound; <code>5/7</code> at <code>3v4</code>) and <span class="fqn">EconomicNetworks.Hodge.BirkhoffIntegralityAnd3DMatchingWall.attainable_strict_plurality_iff</span> (strict plurality attainability).</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p24">
+  <div class="a5-head"><span>Part IV · Pillar III (ATLAS)</span><span class="pg">p. 24 / 32</span></div>
+  <h2>Formal Mathematics: Strassen, Tseitin, CAT(0) & Carry Geometry</h2>
+  <p><code>formal-mathematics</code> mechanizes algebraic complexity, proof-complexity obstructions, and prime-carry arithmetic identities:</p>
+<ul>
+<li><strong>Strassen Tensor Spectrum:</strong> <span class="fqn">FormalMathematics.TensorSpectrum.StrassenComplexityAndBorderRank.applyLocal3_diagTensor3</span> and <span class="fqn">FormalMathematics.TensorSpectrum.EuclideanAsymptoticSpectrum.hamming_square_violates_cat0_fourPoint</span> (exact 4-point <code>CAT(0)</code> obstruction on the Hamming square).</li>
+<li><strong>Tseitin Local Blindness:</strong> <span class="fqn">FormalMathematics.Descent.TseitinProofComplexityAndLocalBlindness.tseitin_coboundary_sum_zero</span> proves coboundary parity cancellation blocking local refutation.</li>
+<li><strong>Arithmetic Carry Ratio:</strong> <span class="fqn">FormalMathematics.SelfReference.AbcNegativeSpaceConstraints.frey_jInv_eq_borger_carry_ratio</span> (with conditional horizontal-shtuka admissibility kept explicitly separate from unconditional identities).</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p25">
+  <div class="a5-head"><span>Part V · Pillar IV (PHYSIS)</span><span class="pg">p. 25 / 32</span></div>
+  <h2>Continuous Developmental Physics (D1–D6, 3-Prop Weber & Bridge)</h2>
+  <p><code>physis-dynamics</code> (<code>import physis_dynamics as physis</code>, peer Lean namespaces <code>Physis.Developmental</code>, <code>Physis.Discrete</code>, <code>Physis.Bridge</code>) enforces atomic compile-time dynamical contracts:</p>
+<div class="eq">x+ = (1 − Δt λ) x + Δt F(x, u)&nbsp;&nbsp;|&nbsp;&nbsp;0 &lt; Δt &lt; 1, λ &gt; 0, Δt λ ≤ 1, |c| ≤ 16<br>weberNorm(ε, s̄, x) = x / (ε + s̄ + |x|) ∈ (−1, 1)</div>
+<ul>
+<li><strong>D1–D6 &amp; PL1–PL7:</strong> Closed 7-species Lipschitz grammar, exact <code>Fraction</code> box invariance, exact <code>Fraction(0)</code> group symmetries (<code>S_M, S_A, S_B, S_k, D_4</code>), 3-proposition Weber confinement, and 7-obligation <code>PL1–PL7</code> audit.</li>
+<li><strong>Nonnegative-Ray One-Step Correspondence:</strong> <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_exact_positive_cone_leaky_weber_conjugacy</span> proves exact one-step operator equality on <code>x ≥ 0</code> at <code>τ = 0, r = Δt · λ</code> (with conditional forward-invariant trajectory equivalence); <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_dual_rail_signed_weber_cocontraction_identity</span> characterizes dual-rail Renshaw co-contraction.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p26">
+  <div class="a5-head"><span>Part V · Pillar IV (PHYSIS)</span><span class="pg">p. 26 / 32</span></div>
+  <h2>Error Bounds, 5 Conditional Obstructions, Open Worlds & Firewall</h2>
+  <ul>
+<li><strong>Scalar Contractive vs. Finite-Horizon Error Bounds:</strong> <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_contractive_deadzone_all_time_uniform_error_bound</span> gives uniform all-time <code>τ/(1 − L)</code> bounds for scalar <code>0 ≤ L &lt; 1</code>, whereas <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_lipschitz_finite_horizon_gronwall_deadzone_bound</span> gives an explicitly finite-horizon Grönwall + single-step <code>O(Δt²)</code> Euler half-grain bound for scalar <code>L &gt; 1</code>.</li>
+<li><strong>Five Conditional Obstructions:</strong> Under stated fixed-coordinate representation, single-edge integer-multiplicity, unadjusted-parameter, and scheduling constraints, <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_obstruction_deadzone_noninvertible_vs_euler_positivity</span>, <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_obstruction_saddle_node_gap_infinite_horizon_divergence</span>, <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_obstruction_native_integer_multiplicity_quantization_gap</span>, and <span class="fqn">Physis.Bridge.ContinuousDiscreteCorrespondence.C1_obstruction_single_rail_zerosum_and_async_gauss_seidel_asymmetry</span> separate deadzone non-invertibility, saddle-node gap divergence, integer-multiplicity quantization, single-rail/stiff-CFL signs, and Gauss–Seidel <code>S_2</code> symmetry breaking. General nonlinear topological conjugacy / nonconjugacy across coupled architectures remains open.</li>
+<li><strong>Open Worlds &amp; 5-Tier Firewall:</strong> <code>physis-worlds</code> (<code>W1–W10</code>) and <code>physis-lab</code> use zero proprietary assets and enforce 5-tier epistemic separation; all 13 core repos remain 100% independent of <code>physis-dynamics</code>.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p27">
+  <div class="a5-head"><span>Part V · Pillar V (RELIC)</span><span class="pg">p. 27 / 32</span></div>
+  <h2>Relational Physics Floor, Federation Sheaves & hobs0 Cutsets</h2>
+  <p><code>relic</code> formalizes coupled finite-budget agency and institutional sheaf frustration across Books 1–2 and 5:</p>
+<ul>
+<li><strong>Forced Proximity &amp; Exit Inversion:</strong> <span class="fqn">Relic.Book1EDCModern.forced_proximity_cost_inversion_and_infinite_exit</span> characterizes structural cost inversion under blocked exit.</li>
+<li><strong>Hidden Cutset Frustration &amp; Exact <code>hobs0</code> Precondition:</strong> <span class="fqn">Relic.FederationModern.cycle3_cutset_zero_observed_nonzero_hidden</span> proves that zero observed residual on a 3-cycle cutset can conceal non-zero hidden harmonic frustration. The certified <code>3×</code> suppression amplification bound holds strictly under the zero-observed-harmonic precondition (<code>hobs0</code>); otherwise runtime auditors withhold the bound as incomplete.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p28">
+  <div class="a5-head"><span>Part V · Pillar V (RELIC)</span><span class="pg">p. 28 / 32</span></div>
+  <h2>Having-vs-Reading Geometry, Care-vs-Control & 3-Layer Firewall</h2>
+  <ul>
+<li><strong>Three-Axis Non-Collapsibility:</strong> <span class="fqn">Relic.HavingVsReadingModern.three_axis_noncollapsible_to_binary</span> proves that the three structural axes <code>(H, R, A) ∈ {0,1}^3</code> cannot collapse to any binary test, cleanly separating stateless functional striation from persistent cross-episode topology writes.</li>
+<li><strong>Strain-Revealed Care vs. Control:</strong> <span class="fqn">Relic.Book2DynamicsModern.strain_revealed_care_vs_control_viability_separation</span> proves formal viability separation under rising strain.</li>
+<li><strong>Three-Layer Epistemic Firewall (Books 1–5):</strong> Every claim is explicitly tagged <code>[Mathematical Theorem]</code>, <code>[Operational Model]</code>, or <code>[Philosophical or Normative Interpretation]</code>. Formal invariants never deductively establish phenomenal consciousness or moral patienthood without an explicit normative bridge premise.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p29">
+  <div class="a5-head"><span>Part V · Pillar VI (GENESIS · Working ID)</span><span class="pg">p. 29 / 32</span></div>
+  <h2>Emergent Packets, 2D/Multi-Body Regimes & Conservation Obstructions</h2>
+  <p>Pillar VI (<code>GENESIS</code>) investigates when persistent objects, motion, interaction, conservation, and effective physical laws emerge from a common local microscopic dynamics:</p>
+<ul>
+<li><strong>Demonstrated Regimes:</strong> Localized packets &amp; selectable drift (<code>+18, −114, 0</code> sites on 97-site 7-channel ring), internal clocks (periods 19, 3, 2), 2D plane/moving-square frames, multi-body encounters, guided rails/streams, and a finite 6-step predictive description (65 words on isolated trial-19424).</li>
+<li><strong>Proved Obstructions &amp; Limits:</strong> Formal obstructions block exact local conserved totals and unrestricted momentum reconstruction; exterior steering of drift remains unresolved (84 exposure trials yielded no surviving drift change).</li>
+<li><strong>Axis-10 Common-World Discipline:</strong> Mechanisms demonstrated in separate world recipes are NEVER combined into a common-world claim without an explicit joint witness.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p30">
+  <div class="a5-head"><span>Part VI · Verification Contracts</span><span class="pg">p. 30 / 32</span></div>
+  <h2>Theorem-Premise Applicability Receipts & Evidence Fidelity</h2>
+  <p>Every certified Python entrypoint enforces four machine-checked runtime standards:</p>
+<ul>
+<li><strong>Four-State Applicability:</strong> Every receipt explicitly declares <code>unconditionally_applicable</code>, <code>conditionally_applicable</code>, <code>unresolved</code>, or <code>refuted</code> based on checked mathematical premises.</li>
+<li><strong>Formal Constant &amp; Tier Binding:</strong> Receipts bind directly to compiled primary Lean 4 FQNs and forbid algebraic-identity utilities from claiming probabilistic generalization.</li>
+<li><strong>Unmodified Evidence Fidelity:</strong> Measured residuals are never doctored (e.g., never adding <code>+1</code> on failed premises), and unavailable quantities emit <code>None</code> rather than synthetic <code>0</code> or <code>1</code>.</li>
+<li><strong>Zero-Torch Isolation:</strong> All core Python wheels pass under strict Python 3.10-safe <code>python -I -B -O</code> (plus <code>-P</code> on Python 3.11+) without PyTorch or network access.</li>
+</ul>
+</section>
+<section class="a5-page" id="a5-p31">
+  <div class="a5-head"><span>Part VI · Offline Reproduction</span><span class="pg">p. 31 / 32</span></div>
+  <h2>Installation, Lean Builds & Dual Licensing (Jan 1, 2027)</h2>
+  <pre># Install packages offline or from release registry (github.com/OperatorPhoenix)
+pip install arche-dynamics theia-dynamics physis-dynamics relic-lenses geodesic
+
+# Collision-safe Python imports (Python 3.10-safe -I -B -O; add -P on Python 3.11+)
+python -I -B -O -c "import theia_dynamics as theia, physis_dynamics as physis; print('OK')"
+
+# Verify standalone Lean 4 packages (leanprover/lean4:v4.32.1, 0 sorry, 3 standard axioms)
+lake build Arche --wfail
+lake build Theia --wfail
+lake build Physis --wfail
+lake build Geodesic --wfail
+
+# Run zero-torch standalone test suites &amp; self-checks
+python -I -B -O -m unittest discover -s tests</pre>
+<p><strong>Release &amp; Licensing (<code>2027-01-01</code> · Core <code>0.1.6</code> / Expansion <code>0.1.4</code>):</strong> All 19 software &amp; Lean 4 repositories under <code>github.com/OperatorPhoenix</code> are licensed under <code>MITNC-1.1 (LicenseRef-MITNC-1.1)</code>; explanatory prose, books, field cards, and manuscripts are licensed under <code>MITNC-1.1</code>.</p>
+</section>
+<section class="a5-page" id="a5-p32">
+  <div class="a5-head"><span>Part VI · Open Frontiers & Colophon</span><span class="pg">p. 32 / 32</span></div>
+  <h2>Open Research Problems, Provenance & Cross-Links</h2>
+  <ul>
+<li><strong>Open Mathematics:</strong> Multi-epoch rotating-active async BFT beyond <code>cts14a/b</code>; higher-dimensional non-equitable <code>τ &gt; 0</code> bifurcation manifolds; multi-stage native <code>m ≤ 8</code> lifts outside <code>cts13b</code>; lifting Tier-3 compatibility bundles into behavioral quotients; deep-LLM regional enclosures and dense cubic unmixing; general nonlinear topological conjugacy / nonconjugacy between coupled <code>PHYSIS</code> substrates; <code>GENESIS</code> exterior steering and common-world unification.</li>
+<li><strong>Evidence Classes Never Conflated:</strong> Primary declarations (<code>26,801</code> across 13 core repos; <code>18,241</code> explicit theorems) are strictly separated from compiler auxiliaries (<code>9,252</code>) and from independently demonstrated executable Python capabilities.</li>
+</ul>
+<div class="note"><strong>Provenance &amp; Licensing Colophon:</strong> Research questions, mathematical architecture, and adversarial falsification standards were directed by Phoenix; Lean 4 formalizations and executable software were co-developed with AI research agents and checked independently by the Lean 4 kernel (<code>0 sorry</code>, standard axioms) and counterexample suites. Software &amp; Lean 4: <code>MITNC-1.1 (LicenseRef-MITNC-1.1)</code> · Prose &amp; Manuscripts: <code>MITNC-1.1</code> · Org: <code>github.com/OperatorPhoenix</code>.</div>
+<p style="font-family:var(--sans);font-size:11px;color:var(--soft);margin-top:10px;">Cross-links: <a href="executive_survey_8page.html">8-Page Survey</a> · <a href="field_cards_complete_deck.html">Complete Field Cards</a> · <a href="mathematical_notation_and_equation_reference.html">Notation Reference</a> · <a href="limitations_counterexamples_and_open_research.html">Limitations</a> · <a href="../explorer/index.html">Theorem &amp; Evidence Explorer</a></p>
+</section>
+
+</body>
+</html>
